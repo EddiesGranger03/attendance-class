@@ -1,7 +1,9 @@
+import json
 from datetime import timedelta
-from typing import Any, Optional
-from fastapi import APIRouter, Depends, HTTPException, status
-from fastapi.security import OAuth2PasswordRequestForm
+from typing import Any, Dict, Tuple
+from fastapi import APIRouter, Depends, HTTPException, Request, status
+from fastapi.exceptions import RequestValidationError
+from pydantic import ValidationError
 from sqlalchemy.orm import Session
 
 from app.core.config import settings
@@ -35,27 +37,83 @@ def register(user_in: UserCreate, db: Session = Depends(get_db)) -> Any:
     return new_user
 
 
-@router.post("/login", response_model=Token)
-def login(
-    user_in: Optional[UserLogin] = None,
-    form_data: Optional[OAuth2PasswordRequestForm] = Depends(lambda: None),
-    db: Session = Depends(get_db)
-) -> Any:
-    """Đăng nhập lấy JWT access token (hỗ trợ cả JSON body lẫn OAuth2 Form Swagger)."""
-    email = None
-    password = None
+_FORM_CONTENT_TYPES: Tuple[str, ...] = (
+    "application/x-www-form-urlencoded",
+    "multipart/form-data",
+)
 
-    if user_in:
-        email = user_in.email.lower()
-        password = user_in.password
-    elif form_data:
-        email = form_data.username.lower()
-        password = form_data.password
-    else:
+# Mô tả request body cho OpenAPI (vì body được đọc thủ công từ Request).
+_LOGIN_OPENAPI_EXTRA: Dict[str, Any] = {
+    "requestBody": {
+        "required": True,
+        "content": {
+            "application/json": {"schema": UserLogin.model_json_schema()},
+            "application/x-www-form-urlencoded": {
+                "schema": {
+                    "type": "object",
+                    "required": ["username", "password"],
+                    "properties": {
+                        "username": {"type": "string", "description": "Email đăng nhập"},
+                        "password": {"type": "string", "format": "password"},
+                    },
+                }
+            },
+        },
+    }
+}
+
+
+async def get_login_credentials(request: Request) -> Tuple[str, str]:
+    """Trích xuất (email, password) từ request login.
+
+    Hỗ trợ hai định dạng trên cùng một endpoint:
+    - OAuth2 form-data (``username``/``password``) do Swagger "Authorize" gửi.
+    - JSON body theo schema ``UserLogin`` (``email``/``password``).
+
+    Trả về email đã lowercase và password. Raise 400 nếu thiếu thông tin,
+    ``RequestValidationError`` (422) nếu JSON không hợp lệ.
+    """
+    content_type = request.headers.get("content-type", "").split(";")[0].strip().lower()
+
+    if content_type in _FORM_CONTENT_TYPES:
+        form = await request.form()
+        username = form.get("username")
+        password = form.get("password")
+        if not isinstance(username, str) or not isinstance(password, str) or not username or not password:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Vui lòng cung cấp email và mật khẩu."
+            )
+        return username.lower().strip(), password
+
+    body = await request.body()
+    if not body:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Vui lòng cung cấp email và mật khẩu."
         )
+    try:
+        payload = json.loads(body)
+    except (json.JSONDecodeError, UnicodeDecodeError) as exc:
+        raise RequestValidationError(
+            [{"type": "json_invalid", "loc": ("body",), "msg": "JSON decode error", "input": {}, "ctx": {"error": str(exc)}}]
+        ) from exc
+    try:
+        user_in = UserLogin.model_validate(payload)
+    except ValidationError as exc:
+        raise RequestValidationError(
+            [{**err, "loc": ("body", *err.get("loc", ()))} for err in exc.errors(include_url=False)]
+        ) from exc
+    return user_in.email.lower(), user_in.password
+
+
+@router.post("/login", response_model=Token, openapi_extra=_LOGIN_OPENAPI_EXTRA)
+def login(
+    credentials: Tuple[str, str] = Depends(get_login_credentials),
+    db: Session = Depends(get_db)
+) -> Any:
+    """Đăng nhập lấy JWT access token (hỗ trợ cả JSON body lẫn OAuth2 Form Swagger)."""
+    email, password = credentials
 
     user = db.query(User).filter(User.email == email).first()
     if not user or not verify_password(password, user.hashed_password):

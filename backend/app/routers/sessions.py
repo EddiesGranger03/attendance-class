@@ -141,22 +141,46 @@ def record_attendance_session(
             detail="Lớp học chưa có học sinh nào."
         )
 
-    present_set = set(session_in.present_student_ids)
+    # Chỉ tính các ID thực sự thuộc lớp này (bỏ qua ID lạ/không tồn tại)
+    class_student_ids: set[str] = {st.id for st in students}
+    present_set: set[str] = set(session_in.present_student_ids) & class_student_ids
 
     # Nếu toàn bộ vắng mà không có lý do → trả lỗi
     if len(present_set) == 0 and not session_in.absence_reason:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=422,  # literal: tương thích mọi phiên bản Starlette (tên hằng số đã đổi ở 0.48)
             detail="Toàn bộ học sinh vắng: vui lòng nhập lý do nghỉ học."
         )
 
     # Replace previous session on the exact same date if user is updating it
-    existing_session = db.query(AttendanceSession).filter(
+    existing_sessions: List[AttendanceSession] = db.query(AttendanceSession).filter(
         AttendanceSession.classroom_id == class_id,
         AttendanceSession.session_date == session_in.session_date
-    ).first()
-    if existing_session:
-        db.delete(existing_session)
+    ).all()
+
+    # Không cho sửa buổi đã chốt sổ: kiểm tra TRƯỚC khi xóa để kỳ doanh thu không bị lệch
+    settled_session: Optional[AttendanceSession] = next(
+        (s for s in existing_sessions if s.is_settled), None
+    )
+    if settled_session:
+        period: Optional[RevenuePeriod] = None
+        if settled_session.period_id:
+            period = db.query(RevenuePeriod).filter(
+                RevenuePeriod.id == settled_session.period_id
+            ).first()
+        date_str = settled_session.session_date.strftime("%d/%m/%Y")
+        period_label = f" trong kỳ '{period.period_name}'" if period else ""
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail=(
+                f"Buổi học ngày {date_str} đã được chốt{period_label}. "
+                "Vui lòng mở lại (hoàn tác) kỳ doanh thu trước khi sửa điểm danh."
+            )
+        )
+
+    if existing_sessions:
+        for existing_session in existing_sessions:
+            db.delete(existing_session)
         db.flush()
 
     total_amount = 0.0

@@ -15,6 +15,46 @@ from app.schemas.classroom import ClassroomCreate, ClassroomUpdate, ClassroomRes
 router = APIRouter(prefix="/classes", tags=["Quản lý Lớp học"])
 
 
+def _build_classroom_response(db: Session, c: Classroom, is_settlement_time: bool) -> ClassroomResponse:
+    """Dựng ClassroomResponse cho một lớp kèm số học sinh, số buổi, doanh thu kỳ hiện tại,
+    tổng doanh thu và cờ cần chốt kỳ.
+
+    Dùng chung cho GET /classes và PUT /classes/{id} để hai endpoint trả về cùng dữ liệu.
+    """
+    student_count = db.query(func.count(Student.id)).filter(Student.classroom_id == c.id).scalar() or 0
+    session_count = db.query(func.count(AttendanceSession.id)).filter(AttendanceSession.classroom_id == c.id).scalar() or 0
+
+    # Doanh thu kỳ hiện tại (chưa chốt)
+    active_revenue = db.query(func.coalesce(func.sum(AttendanceSession.total_amount), 0.0)).filter(
+        AttendanceSession.classroom_id == c.id,
+        AttendanceSession.is_settled == False
+    ).scalar() or 0.0
+
+    # Tổng doanh thu tích lũy toàn thời gian
+    total_revenue = db.query(func.coalesce(func.sum(AttendanceSession.total_amount), 0.0)).filter(
+        AttendanceSession.classroom_id == c.id
+    ).scalar() or 0.0
+
+    unsettled_count = db.query(func.count(AttendanceSession.id)).filter(
+        AttendanceSession.classroom_id == c.id,
+        AttendanceSession.is_settled == False
+    ).scalar() or 0
+
+    needs_settlement = bool(is_settlement_time and unsettled_count > 0)
+
+    return ClassroomResponse(
+        id=c.id,
+        teacher_id=c.teacher_id,
+        name=c.name,
+        student_count=student_count,
+        session_count=session_count,
+        active_revenue=float(active_revenue),
+        total_revenue=float(total_revenue),
+        needs_settlement=needs_settlement,
+        created_at=c.created_at
+    )
+
+
 @router.get("", response_model=List[ClassroomResponse])
 def get_classrooms(
     db: Session = Depends(get_db),
@@ -24,42 +64,8 @@ def get_classrooms(
     classrooms = db.query(Classroom).filter(Classroom.teacher_id == current_user.id).order_by(Classroom.created_at.desc()).all()
     today = date.today()
     is_settlement_time = today.day >= 2
-    
-    result = []
-    for c in classrooms:
-        student_count = db.query(func.count(Student.id)).filter(Student.classroom_id == c.id).scalar() or 0
-        session_count = db.query(func.count(AttendanceSession.id)).filter(AttendanceSession.classroom_id == c.id).scalar() or 0
-        
-        # Doanh thu kỳ hiện tại (chưa chốt)
-        active_revenue = db.query(func.coalesce(func.sum(AttendanceSession.total_amount), 0.0)).filter(
-            AttendanceSession.classroom_id == c.id,
-            AttendanceSession.is_settled == False
-        ).scalar() or 0.0
-        
-        # Tổng doanh thu tích lũy toàn thời gian
-        total_revenue = db.query(func.coalesce(func.sum(AttendanceSession.total_amount), 0.0)).filter(
-            AttendanceSession.classroom_id == c.id
-        ).scalar() or 0.0
 
-        unsettled_count = db.query(func.count(AttendanceSession.id)).filter(
-            AttendanceSession.classroom_id == c.id,
-            AttendanceSession.is_settled == False
-        ).scalar() or 0
-        
-        needs_settlement = bool(is_settlement_time and unsettled_count > 0)
-
-        result.append(ClassroomResponse(
-            id=c.id,
-            teacher_id=c.teacher_id,
-            name=c.name,
-            student_count=student_count,
-            session_count=session_count,
-            active_revenue=float(active_revenue),
-            total_revenue=float(total_revenue),
-            needs_settlement=needs_settlement,
-            created_at=c.created_at
-        ))
-    return result
+    return [_build_classroom_response(db, c, is_settlement_time) for c in classrooms]
 
 
 @router.post("", response_model=ClassroomResponse, status_code=status.HTTP_201_CREATED)
@@ -172,17 +178,9 @@ def update_classroom(
         db.commit()
         db.refresh(classroom)
 
-    student_count = db.query(func.count(Student.id)).filter(Student.classroom_id == classroom.id).scalar() or 0
-    session_count = db.query(func.count(AttendanceSession.id)).filter(AttendanceSession.classroom_id == classroom.id).scalar() or 0
-
-    return ClassroomResponse(
-        id=classroom.id,
-        teacher_id=classroom.teacher_id,
-        name=classroom.name,
-        student_count=student_count,
-        session_count=session_count,
-        created_at=classroom.created_at
-    )
+    # Trả về đầy đủ doanh thu & cờ chốt kỳ giống GET /classes (tránh FE nhận 0/False sau khi đổi tên)
+    is_settlement_time = date.today().day >= 2
+    return _build_classroom_response(db, classroom, is_settlement_time)
 
 
 @router.delete("/{class_id}", status_code=status.HTTP_204_NO_CONTENT)

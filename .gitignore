@@ -20,6 +20,9 @@ attendance.db
 database/*.db
 database/*.sqlite3
 
+# Database backups (chứa dữ liệu khách hàng - KHÔNG BAO GIỜ commit)
+backups/
+
 # IDE & OS
 .vscode/
 .idea/

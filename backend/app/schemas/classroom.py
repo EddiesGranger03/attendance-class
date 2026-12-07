@@ -1,6 +1,6 @@
 from datetime import datetime
 from typing import Optional, List
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ConfigDict
 
 
 class ClassroomCreate(BaseModel):
@@ -22,8 +22,7 @@ class ClassroomResponse(BaseModel):
     needs_settlement: bool = False
     created_at: datetime
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
 
 
 class ClassroomDetailResponse(ClassroomResponse):

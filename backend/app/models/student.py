@@ -20,4 +20,8 @@ class Student(Base):
 
     # Relationships
     classroom = relationship("Classroom", back_populates="students")
-    attendance_records = relationship("AttendanceRecord", back_populates="student", cascade="all, delete-orphan")
+    # Không dùng cascade "delete-orphan": xóa học sinh phải GIỮ lại lịch sử điểm danh.
+    # Cascade mặc định (save-update, merge) khiến ORM tự set AttendanceRecord.student_id = NULL
+    # khi xóa Student (hoạt động cả trên SQLite lẫn PostgreSQL), khớp với ondelete="SET NULL";
+    # record vẫn còn student_name_snapshot / price_snapshot để hiển thị lịch sử.
+    attendance_records = relationship("AttendanceRecord", back_populates="student", cascade="save-update, merge")

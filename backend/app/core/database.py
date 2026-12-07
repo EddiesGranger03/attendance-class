@@ -43,6 +43,25 @@ def _normalize_postgres_url(url: str) -> str:
         return url.replace("postgresql+psycopg://", "postgresql+psycopg2://", 1)
     return url
 
+
+_LOCAL_DB_HOSTS = {"localhost", "127.0.0.1", "::1"}
+
+
+def can_fallback_to_sqlite(database_url: str, fallback_enabled: bool) -> bool:
+    """Chỉ cho phép fallback sang SQLite khi DB cấu hình là máy local (dev).
+
+    Với DB trên cloud (production), fallback sẽ âm thầm ghi dữ liệu khách vào file SQLite
+    trên ổ đĩa tạm của server (bị xóa mỗi lần deploy/restart) -> mất dữ liệu.
+    Khi đó thà dừng khởi động (fail fast) để nền tảng hosting restart lại.
+    """
+    if not fallback_enabled:
+        return False
+    try:
+        host = urlparse(database_url).hostname
+    except Exception:
+        return False
+    return host in _LOCAL_DB_HOSTS
+
 # Attempt to connect to PostgreSQL; if fallback is enabled and connection fails, use SQLite
 try:
     if DATABASE_URL.startswith("postgresql") or DATABASE_URL.startswith("postgres://"):
@@ -63,7 +82,7 @@ try:
 except Exception as e:
     engine = None
     db_fallback_error = str(e)
-    if settings.USE_SQLITE_FALLBACK:
+    if can_fallback_to_sqlite(DATABASE_URL, settings.USE_SQLITE_FALLBACK):
         SQLITE_URL = _get_sqlite_url()
         print(f"[DATABASE NOTICE] PostgreSQL connection failed ({e}). Falling back to local SQLite: '{SQLITE_URL}'.")
         engine = create_engine(
