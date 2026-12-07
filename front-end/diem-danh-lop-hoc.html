@@ -3248,6 +3248,15 @@
     .card-action-bar { gap: 10px; }
   }
   @media (max-width: 400px) { .summary-card .label { font-size: 13px; } .summary-card .value { font-size: 22px; } }
+
+  /* Icon vẽ tay */
+  .ico { width: 1.15em; height: 1.15em; vertical-align: -0.2em; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  .ico.fill { fill: currentColor; }
+  .theme-icon, .teacher-chevron, .mobile-menu-btn > span:first-child, .stamp-icon, .assistant-search-icon, .profile-section-item .icon { display: inline-flex; align-items: center; }
+  .stamp-icon .ico { width: 40px; height: 40px; stroke-width: 1.6; }
+  .teacher-chevron .ico { width: 14px; height: 14px; }
+  button.del, button.hist-del { display: inline-flex; align-items: center; justify-content: center; }
+  button.del .ico, button.hist-del .ico { width: 15px; height: 15px; }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
 </head>
@@ -3282,7 +3291,7 @@
           <span style="font-weight:700;font-size:15px;color:#fff;">Rocket Learners</span>
         </div>
         <button type="button" class="theme-toggle-btn" onclick="toggleTheme()" title="Chuyển chế độ Sáng (Kem) / Tối">
-          <span class="theme-icon">☀️</span> <span class="theme-label">Sáng</span>
+          <span class="theme-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"/></svg></span> <span class="theme-label">Sáng</span>
         </button>
       </div>
 
@@ -3300,19 +3309,17 @@
         <div class="cyber-input-wrap">
           <label for="loginEmail">Email giáo viên</label>
           <div class="cyber-input-inner">
-            <span class="cyber-input-icon">📧</span>
             <input type="email" id="loginEmail" placeholder="teacher@example.com" required autocomplete="email">
           </div>
         </div>
         <div class="cyber-input-wrap">
           <label for="loginPassword">Mật khẩu</label>
           <div class="cyber-input-inner">
-            <span class="cyber-input-icon">🔑</span>
             <input type="password" id="loginPassword" placeholder="••••••••" required autocomplete="current-password">
           </div>
         </div>
         <div class="auth-error" id="authError"></div>
-        <div id="serverWarmupHint" style="display:none;text-align:center;font-size:13px;opacity:.8;margin:4px 0 10px;">⏳ Đang khởi động máy chủ, bạn có thể nhập thông tin trong lúc chờ…</div>
+        <div id="serverWarmupHint" style="display:none;text-align:center;font-size:13px;opacity:.8;margin:4px 0 10px;">Đang khởi động máy chủ, bạn có thể nhập thông tin trong lúc chờ…</div>
         <button type="submit" class="btn-cosmic-submit" id="loginBtnSubmit">
           Đăng nhập vào sổ
         </button>
@@ -3323,21 +3330,18 @@
         <div class="cyber-input-wrap">
           <label for="regFullName">Họ và tên giáo viên</label>
           <div class="cyber-input-inner">
-            <span class="cyber-input-icon">👤</span>
             <input type="text" id="regFullName" placeholder="Cô Nguyễn Thị Mai" required autocomplete="name">
           </div>
         </div>
         <div class="cyber-input-wrap">
           <label for="regEmail">Email giáo viên</label>
           <div class="cyber-input-inner">
-            <span class="cyber-input-icon">📧</span>
             <input type="email" id="regEmail" placeholder="teacher@example.com" required autocomplete="email">
           </div>
         </div>
         <div class="cyber-input-wrap">
           <label for="regPassword">Mật khẩu</label>
           <div class="cyber-input-inner">
-            <span class="cyber-input-icon">🔑</span>
             <input type="password" id="regPassword" placeholder="Ít nhất 4 ký tự" required autocomplete="new-password">
           </div>
         </div>
@@ -3356,7 +3360,7 @@
   <header class="topbar">
     <div style="display:flex;align-items:center;gap:10px;">
       <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" onclick="toggleMobileSidebar()" title="Mở danh sách lớp học">
-        <span>☰</span> <span class="mobile-menu-txt">Lớp</span>
+        <span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h11M4 17h16"/></svg></span> <span class="mobile-menu-txt">Lớp</span>
       </button>
       <div class="brand" onclick="openTeacherProfileModal()" title="Rocket Learners — Bấm xem hồ sơ giáo viên">
         <img src="../image/logo.png" class="brand-logo-img" alt="Rocket Learners Logo" onerror="this.onerror=null; this.src='/image/logo.png';">
@@ -3381,13 +3385,13 @@
     </div>
     <div class="topbar-actions">
       <button type="button" class="theme-toggle-btn" onclick="toggleTheme()" title="Chuyển chế độ Sáng (Kem) / Tối">
-        <span class="theme-icon">☀️</span> <span class="theme-label">Sáng</span>
+        <span class="theme-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"/></svg></span> <span class="theme-label">Sáng</span>
       </button>
 
       <div class="teacher-profile-btn" id="teacherProfileTrigger" onclick="openTeacherProfileModal()" title="Xem hồ sơ & cá nhân hoá giáo viên">
         <div class="teacher-avatar" id="teacherAvatarBadge">GV</div>
         <span class="teacher-name-txt" id="teacherNameDisplay">Giáo viên</span>
-        <span class="teacher-chevron">▼</span>
+        <span class="teacher-chevron"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
       </div>
     </div>
   </header>
@@ -3416,6 +3420,11 @@
 <div id="modalContainer"></div>
 
 <script>
+/* Bộ icon vẽ tay (nét 1.9px, đầu nét tròn) dùng chung cho toàn app. Dùng: I('trash'). */
+const ICON_PATHS = {"sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7\"/>", "moon": "<path d=\"M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6Z\"/>", "menu": "<path d=\"M4 7h16M4 12h11M4 17h16\"/>", "chevron": "<path d=\"m6 9 6 6 6-6\"/>", "x": "<path d=\"M6 6l12 12M18 6 6 18\"/>", "trash": "<path d=\"M4.5 7h15M9 7V5h6v2M7 7l1 12h8l1-12M10 11v5M14 11v5\"/>", "pencil": "<path d=\"M4 20l1-4L16 5l3 3L8 19l-4 1ZM14 7l3 3\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"6\"/><path d=\"m16 16 4 4\"/>", "star": "<path d=\"m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9L3.5 9.7l5.9-.8L12 3.5Z\"/>", "logout": "<path d=\"M10 4H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h4M14 8l4 4-4 4M18 12H9\"/>", "notebook": "<path d=\"M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1ZM9 3v18M12.5 8h3.5M12.5 12h3.5\"/>"};
+function I(name) {
+  return '<svg class="ico' + (name === 'starFill' ? ' fill' : '') + '" viewBox="0 0 24 24" aria-hidden="true">' + ICON_PATHS[name === 'starFill' ? 'star' : name] + '</svg>';
+}
 /* ================================================================
    SỔ ĐIỂM DANH — Frontend API Client (FastAPI + PostgreSQL Integration)
    ================================================================ */
@@ -3444,13 +3453,13 @@ function applyTheme(theme) {
   localStorage.setItem(THEME_KEY, theme);
 
   const isLight = theme === 'light';
-  const icon = isLight ? '🌙' : '☀️';
+  const icon = isLight ? I('moon') : I('sun');
   const label = isLight ? 'Tối' : 'Sáng';
 
   document.querySelectorAll('.theme-toggle-btn').forEach(btn => {
     const iconEl = btn.querySelector('.theme-icon');
     const labelEl = btn.querySelector('.theme-label');
-    if (iconEl) iconEl.textContent = icon;
+    if (iconEl) iconEl.innerHTML = icon;
     if (labelEl) labelEl.textContent = label;
   });
 }
@@ -3550,7 +3559,7 @@ function showMaintenanceOverlay() {
   const el = document.createElement('div');
   el.id = 'maintenanceOverlay';
   el.style.cssText = 'position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(10,14,25,.94);color:#fff;text-align:center;font-family:inherit';
-  el.innerHTML = '<div style="max-width:420px"><div style="font-size:48px">🛠️</div>'
+  el.innerHTML = '<div style="max-width:420px">'
     + '<h2 style="margin:12px 0 8px">Hệ thống đang bảo trì</h2>'
     + '<p style="opacity:.85;line-height:1.5">Dữ liệu của bạn được giữ an toàn. Trang sẽ tự động mở lại khi hoàn tất.</p></div>';
   document.body.appendChild(el);
@@ -3990,12 +3999,12 @@ async function openTeacherProfileModal() {
         </div>
         <div>
           <h3 class="display" style="margin:0;font-size:18px;">${escapeHtml(currentUser.full_name)}</h3>
-          <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">📧 ${escapeHtml(currentUser.email)}</div>
-          <div style="font-size:11px;color:var(--text-secondary);margin-top:2px;">📅 Ngày tạo: ${joinDate}</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">${escapeHtml(currentUser.email)}</div>
+          <div style="font-size:11px;color:var(--text-secondary);margin-top:2px;">Ngày tạo: ${joinDate}</div>
         </div>
       </div>
 
-      <div style="font-size:11px;text-transform:uppercase;letter-spacing:1px;font-weight:600;color:var(--text-muted);margin-top:12px;">📊 Thống kê giảng dạy</div>
+      <div style="font-size:11px;text-transform:uppercase;letter-spacing:1px;font-weight:600;color:var(--text-muted);margin-top:12px;">Thống kê giảng dạy</div>
       <div class="profile-stats-grid">
         <div class="profile-stat-box">
           <div class="num accent">${totalClasses}</div>
@@ -4011,24 +4020,24 @@ async function openTeacherProfileModal() {
         </div>
       </div>
 
-      <div style="font-size:11px;text-transform:uppercase;letter-spacing:1px;font-weight:600;color:var(--text-muted);margin:16px 0 8px;">⚙️ Cá nhân hoá</div>
+      <div style="font-size:11px;text-transform:uppercase;letter-spacing:1px;font-weight:600;color:var(--text-muted);margin:16px 0 8px;">Cá nhân hoá</div>
       
       <!-- Edit Name -->
       <div class="profile-section-item" onclick="promptUpdateTeacherName()">
         <div class="left">
-          <span class="icon">✏️</span>
+          <span class="icon">${I('pencil')}</span>
           <span>Đổi họ tên hiển thị</span>
         </div>
-        <span style="font-size:12px;color:var(--text-muted);">Sửa ➔</span>
+        <span style="font-size:12px;color:var(--text-muted);">Sửa</span>
       </div>
 
       <!-- Logout -->
       <div class="profile-section-item" style="border-color:rgba(255,110,108,0.25);margin-bottom:0;" onclick="closeModal(); if(confirm('Bạn có chắc muốn đăng xuất?')) logout();">
         <div class="left">
-          <span class="icon" style="color:var(--accent);">🚪</span>
+          <span class="icon" style="color:var(--accent);">${I('logout')}</span>
           <span style="color:var(--accent);font-weight:600;">Đăng xuất khỏi tài khoản</span>
         </div>
-        <span style="font-size:12px;color:var(--accent);">➔</span>
+        
       </div>
     </div>
   `);
@@ -4137,7 +4146,7 @@ function renderClassList() {
         <div class="name">${escapeHtml(c.name)}</div>
         <div class="count">${c.student_count || 0} học sinh · ${c.session_count || 0} buổi</div>
       </div>
-      <button class="del" title="Xoá lớp" data-id="${c.id}">✕</button>
+      <button class="del" title="Xoá lớp" aria-label="Xoá lớp" data-id="${c.id}">${I('x')}</button>
     `;
 
     div.addEventListener('click', (e) => {
@@ -4243,7 +4252,7 @@ function renderMain() {
     if (clockInterval) { clearInterval(clockInterval); clockInterval = null; }
     main.innerHTML = `
       <div class="empty-state">
-        <div class="stamp-icon">✎</div>
+        <div class="stamp-icon">${I('notebook')}</div>
         <div class="display" style="font-size:20px;margin-bottom:8px;">Chưa chọn lớp học</div>
         <div style="font-size:13.5px;line-height:1.6;">Thêm hoặc chọn một lớp ở thanh bên trái để bắt đầu điểm danh.</div>
       </div>`;
@@ -4311,7 +4320,7 @@ function renderMain() {
         <div class="amount" id="totalAmount">${fmtVND(0)}</div>
       </div>
       <button class="btn-success" id="saveSessionBtn" style="margin-top:16px;" ${students.length === 0 ? 'disabled' : ''}>
-        💾 Lưu buổi điểm danh
+        Lưu buổi điểm danh
       </button>
       <div class="save-msg" id="saveMsg"></div>
     </div>
@@ -4457,17 +4466,17 @@ function renderMain() {
       showModal(`
         <div class="modal-box">
           <button type="button" class="modal-close-btn" onclick="closeModal()" title="Đóng">&times;</button>
-          <h3 class="display" style="padding-right:28px;">⚠️ Toàn bộ lớp đều vắng (Absent)</h3>
+          <h3 class="display" style="padding-right:28px;">Toàn bộ lớp đều vắng (Absent)</h3>
           <p>Tất cả học sinh trong lớp hôm nay đều vắng. Vui lòng nhập <strong>lý do nghỉ học</strong> để lưu vào lịch sử:</p>
           
           <label>Lý do nghỉ của buổi học <span style="color:var(--accent);">*</span></label>
           <input type="text" id="absenceReasonInput" placeholder="Ví dụ: Nghỉ lễ 2/9, Giáo viên bận, Cả lớp xin dời lịch..." required autocomplete="off" style="margin-bottom:10px;">
 
           <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;">
-            <button type="button" class="btn-preset-reason" onclick="document.getElementById('absenceReasonInput').value='Nghỉ lễ / Tết'">🎉 Nghỉ lễ / Tết</button>
-            <button type="button" class="btn-preset-reason" onclick="document.getElementById('absenceReasonInput').value='Giáo viên bận đột xuất'">👨‍🏫 Giáo viên bận</button>
-            <button type="button" class="btn-preset-reason" onclick="document.getElementById('absenceReasonInput').value='Cả lớp xin nghỉ dời lịch'">📅 Cả lớp dời lịch</button>
-            <button type="button" class="btn-preset-reason" onclick="document.getElementById('absenceReasonInput').value='Nghỉ thời tiết xấu / mưa bão'">🌧️ Thời tiết xấu</button>
+            <button type="button" class="btn-preset-reason" onclick="document.getElementById('absenceReasonInput').value='Nghỉ lễ / Tết'">Nghỉ lễ / Tết</button>
+            <button type="button" class="btn-preset-reason" onclick="document.getElementById('absenceReasonInput').value='Giáo viên bận đột xuất'">Giáo viên bận</button>
+            <button type="button" class="btn-preset-reason" onclick="document.getElementById('absenceReasonInput').value='Cả lớp xin nghỉ dời lịch'">Cả lớp dời lịch</button>
+            <button type="button" class="btn-preset-reason" onclick="document.getElementById('absenceReasonInput').value='Nghỉ thời tiết xấu / mưa bão'">Thời tiết xấu</button>
           </div>
 
           <div class="modal-actions">
@@ -4536,7 +4545,7 @@ function renderMain() {
     } finally {
       if (saveBtn) {
         saveBtn.disabled = false;
-        saveBtn.textContent = '💾 Lưu buổi điểm danh';
+        saveBtn.textContent = 'Lưu buổi điểm danh';
       }
     }
   });
@@ -4589,13 +4598,13 @@ function renderRoster(students) {
     if (s.school_class || s.school_name || s.parent_phone) {
       metaTagsHTML = '<div class="student-meta-tags">';
       if (s.school_class) {
-        metaTagsHTML += `<span class="student-tag">📚 Lớp ${escapeHtml(s.school_class)}</span>`;
+        metaTagsHTML += `<span class="student-tag">Lớp ${escapeHtml(s.school_class)}</span>`;
       }
       if (s.school_name) {
-        metaTagsHTML += `<span class="student-tag school">🏫 ${escapeHtml(s.school_name)}</span>`;
+        metaTagsHTML += `<span class="student-tag school">${escapeHtml(s.school_name)}</span>`;
       }
       if (s.parent_phone) {
-        metaTagsHTML += `<span class="student-tag phone" title="Gọi phụ huynh"><a href="tel:${escapeHtml(s.parent_phone)}" style="color:inherit;text-decoration:none;">📞 PH: ${escapeHtml(s.parent_phone)}</a></span>`;
+        metaTagsHTML += `<span class="student-tag phone" title="Gọi phụ huynh"><a href="tel:${escapeHtml(s.parent_phone)}" style="color:inherit;text-decoration:none;">PH: ${escapeHtml(s.parent_phone)}</a></span>`;
       }
       metaTagsHTML += '</div>';
     }
@@ -4699,7 +4708,7 @@ function renderRoster(students) {
             </div>
 
             <div class="modal-actions" style="margin-top:12px;">
-              <button type="button" class="danger" id="deleteStudentBtn">🗑 Xoá</button>
+              <button type="button" class="danger" id="deleteStudentBtn">${I('trash')} Xoá</button>
               <button type="button" class="cancel" onclick="closeModal()">Huỷ</button>
               <button type="submit" class="confirm" id="saveStudentBtn">Lưu cập nhật</button>
             </div>
@@ -4820,7 +4829,7 @@ function renderHistory() {
     const isAllAbsent = presentRecords.length === 0;
 
     let subText = isAllAbsent
-      ? `<span style="color:var(--accent);font-weight:600;">🚫 Nghỉ cả lớp: ${escapeHtml(s.absence_reason || 'Vắng toàn bộ')}</span>`
+      ? `<span style="color:var(--accent);font-weight:600;">Nghỉ cả lớp: ${escapeHtml(s.absence_reason || 'Vắng toàn bộ')}</span>`
       : `${presentRecords.length} học sinh có mặt`;
       
     if (s.is_settled) {
@@ -4828,10 +4837,10 @@ function renderHistory() {
     }
 
     const detailHTML = isAllAbsent
-      ? `<div style="color:var(--accent);font-size:12px;padding:4px 0;">📌 <strong>Lý do nghỉ cả lớp:</strong> ${escapeHtml(s.absence_reason || 'Không có ghi chú')}</div>`
+      ? `<div style="color:var(--accent);font-size:12px;padding:4px 0;"><strong>Lý do nghỉ cả lớp:</strong> ${escapeHtml(s.absence_reason || 'Không có ghi chú')}</div>`
       : records.map(p => {
           const isPres = p.is_present;
-          const noteHTML = p.note ? `<span class="hist-student-note">💬 <em>Ghi chú: ${escapeHtml(p.note)}</em></span>` : '';
+          const noteHTML = p.note ? `<span class="hist-student-note"><em>Ghi chú: ${escapeHtml(p.note)}</em></span>` : '';
           const statusBadge = isPres
             ? `<span class="hist-badge-pres">[Có mặt]</span>`
             : `<span class="hist-badge-abs">[Vắng]</span>`;
@@ -4848,7 +4857,7 @@ function renderHistory() {
         </div>
         <div style="display:flex;align-items:center;gap:10px;">
           <div class="hist-amount" style="${isAllAbsent ? 'color:var(--text-muted);font-weight:500;' : ''}">${fmtVND(s.total_amount)}</div>
-          <button class="hist-del" title="Xoá buổi này">✕</button>
+          <button class="hist-del" title="Xoá buổi này" aria-label="Xoá buổi này">${I('x')}</button>
         </div>
       </div>
       <div class="hist-detail">${detailHTML}</div>
@@ -4866,7 +4875,7 @@ function renderHistory() {
           <button type="button" class="modal-close-btn" onclick="closeModal()" title="Đóng">&times;</button>
           <h3 class="display" style="padding-right:28px;">Xoá buổi điểm danh</h3>
           <p>Bạn có chắc muốn xoá buổi điểm danh ngày <strong>${fmtDateVN(s.session_date)}</strong>?<br>
-          (${isAllAbsent ? `🚫 Nghỉ cả lớp (${escapeHtml(s.absence_reason || '')})` : `${presentRecords.length} HS · ${fmtVND(s.total_amount)}`})</p>
+          (${isAllAbsent ? `Nghỉ cả lớp (${escapeHtml(s.absence_reason || '')})` : `${presentRecords.length} HS · ${fmtVND(s.total_amount)}`})</p>
           <div class="modal-actions">
             <button class="cancel" onclick="closeModal()">Huỷ</button>
             <button class="danger" id="confirmDeleteSession">Xoá</button>
@@ -4997,7 +5006,7 @@ function renderAssistantView() {
   if (classes.length === 0) {
     main.innerHTML = `
       <div class="empty-state">
-        <div class="stamp-icon">📋</div>
+        <div class="stamp-icon">${I('notebook')}</div>
         <div class="display" style="font-size:20px;margin-bottom:8px;">Chưa có lớp học nào</div>
         <div style="font-size:13.5px;line-height:1.6;">Vui lòng tạo lớp học mới ở thanh bên trái để bắt đầu sử dụng Góc Tài Chính.</div>
       </div>`;
@@ -5037,7 +5046,7 @@ function renderAssistantView() {
   // Build class selection pills
   const classPillsHTML = classes.map(c => `
     <button type="button" class="assistant-class-pill ${c.id === cls.id ? 'active' : ''}" data-cid="${c.id}">
-      📚 ${escapeHtml(c.name)} <span style="font-size:11px;opacity:0.85;">(${c.student_count || 0})</span>
+      ${escapeHtml(c.name)} <span style="font-size:11px;opacity:0.85;">(${c.student_count || 0})</span>
     </button>
   `).join('');
 
@@ -5068,7 +5077,7 @@ function renderAssistantView() {
       <div class="assistant-hero-header">
         <div>
           <h2 class="assistant-hero-title">
-            <span>💰</span> Góc Tài Chính — Theo Dõi Học Phí & Đóng Tiền
+            Góc Tài Chính — Theo Dõi Học Phí & Đóng Tiền
           </h2>
           <div class="assistant-hero-sub">
             Theo dõi tình trạng đóng học phí của học sinh theo từng tháng. Chốt kỳ khi tất cả học sinh đã đóng tiền.
@@ -5096,7 +5105,7 @@ function renderAssistantView() {
           ${classPillsHTML}
         </div>
         <div class="assistant-search-box">
-          <span class="assistant-search-icon">🔍</span>
+          <span class="assistant-search-icon">${I('search')}</span>
           <input type="text" id="assistantSearchInput" placeholder="Tìm tên, ngày (26/08), SĐT, nội dung..." value="${escapeHtml(assistantSearchQuery)}" autocomplete="off">
         </div>
       </div>
@@ -5105,14 +5114,14 @@ function renderAssistantView() {
       <div class="finance-month-bar" style="display:flex;align-items:center;justify-content:space-between;background:var(--bg-input);border:1px solid var(--border);border-radius:var(--radius-xs);padding:10px 14px;margin-top:12px;margin-bottom:8px;flex-wrap:wrap;gap:10px;">
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
           <span style="font-size:12.5px;font-weight:700;color:var(--text-primary);display:inline-flex;align-items:center;gap:6px;">
-            📅 Tháng đang xem:
+            Tháng đang xem:
           </span>
           <div style="display:flex;gap:6px;flex-wrap:wrap;" id="finMonthPillsContainer">
             ${monthPillsHTML}
           </div>
         </div>
         <div style="font-size:12px;color:var(--text-muted);">
-          💡 <em>Bấm vào từng tháng để quản lý đóng học phí. Nợ tháng trước sẽ tự cộng dồn nếu chưa đóng.</em>
+          <em>Bấm vào từng tháng để quản lý đóng học phí. Nợ tháng trước sẽ tự cộng dồn nếu chưa đóng.</em>
         </div>
       </div>
 
@@ -5222,7 +5231,7 @@ function renderFinanceSettleBar(students, cls) {
     const details = unpaidPriorStudents.map(item => `<strong>${escapeHtml(item.student.name)}</strong> (${getMonthLabel(item.monthKey)}: +${item.fee.toLocaleString('vi-VN')}₫)`).join(', ');
     warningHTML = `
       <div style="width:100%;padding:10px 14px;background:rgba(255,110,108,0.1);border:1px solid rgba(255,110,108,0.35);border-radius:8px;font-size:12.5px;color:var(--text-primary);margin-bottom:6px;">
-        ⚠️ Có học sinh còn nợ học phí tháng trước: ${details}.
+        Có học sinh còn nợ học phí tháng trước: ${details}.
         <br><span style="color:var(--text-muted);font-size:11.5px;">Tiền nợ cũ đã tự động cộng dồn vào bảng dưới đây. Nếu đã thu được, bạn chỉ cần bấm nút <em>"Đã thu nợ"</em> hoặc chuyển về tháng đó bấm <em>"Đã đóng"</em> để xóa nợ cũ.</span>
       </div>`;
   }
@@ -5239,7 +5248,7 @@ function renderFinanceSettleBar(students, cls) {
         font-family: 'Inter', sans-serif; display: inline-flex; align-items: center; gap: 8px;
         transition: var(--transition);
       " title="${paidAllCurMonth ? `Chốt kỳ tài chính ${getMonthLabel(monthKey)}` : 'Còn học sinh chưa đóng tiền'}">
-        🔒 Chốt kỳ tài chính — ${getMonthLabel(monthKey)}
+        Chốt kỳ tài chính — ${getMonthLabel(monthKey)}
       </button>
       <button type="button" id="btnFinanceExportExcel" style="
         background: linear-gradient(135deg,#217346,#1a5c38);
@@ -5250,12 +5259,12 @@ function renderFinanceSettleBar(students, cls) {
         font-family: 'Inter', sans-serif; display: inline-flex; align-items: center; gap: 8px;
         transition: var(--transition);
       " title="Xuất báo cáo Excel theo dõi học phí & đóng tiền của lớp">
-        📊 Excel cả lớp
+        Excel cả lớp
       </button>
       <div style="font-size:11.5px;color:var(--text-muted);">
         ${paidAllCurMonth
-          ? `✅ Tất cả học sinh đã đóng tiền ${getMonthLabel(monthKey)}. Bạn có thể chốt kỳ.`
-          : `⚡ Còn <strong style="color:var(--accent);">${students.filter(s => getPaymentState(cls.id, s.id, monthKey) !== 'paid').length} học sinh</strong> chưa đóng tiền ${getMonthLabel(monthKey)}.`
+          ? `Tất cả học sinh đã đóng tiền ${getMonthLabel(monthKey)}. Bạn có thể chốt kỳ.`
+          : `Còn <strong style="color:var(--accent);">${students.filter(s => getPaymentState(cls.id, s.id, monthKey) !== 'paid').length} học sinh</strong> chưa đóng tiền ${getMonthLabel(monthKey)}.`
         }
       </div>
     </div>
@@ -5278,7 +5287,7 @@ function renderFinanceSettleBar(students, cls) {
       showModal(`
         <div class="modal-box">
           <button type="button" class="modal-close-btn" onclick="closeModal()" title="Đóng">&times;</button>
-          <h3 class="display" style="padding-right:28px;">⚠️ Chưa thể chốt kỳ</h3>
+          <h3 class="display" style="padding-right:28px;">Chưa thể chốt kỳ</h3>
           <p>Vẫn còn học sinh chưa đóng học phí <strong>${getMonthLabel(monthKey)}</strong>:</p>
           <div style="background:var(--bg-input);border:1px solid var(--border);border-radius:var(--radius-xs);padding:12px 16px;font-size:13px;white-space:pre-line;font-family:'IBM Plex Mono',monospace;line-height:1.8;margin-bottom:12px;">${escapeHtml(unpaidNames)}</div>
           <p style="font-size:12.5px;color:var(--text-muted);">Hãy bấm <strong>Đã đóng ✓</strong> cho tất cả học sinh rồi thử lại.</p>
@@ -5289,17 +5298,17 @@ function renderFinanceSettleBar(students, cls) {
     showModal(`
       <div class="modal-box">
         <button type="button" class="modal-close-btn" onclick="closeModal()" title="Đóng">&times;</button>
-        <h3 class="display" style="padding-right:28px;">🔒 Xác nhận chốt kỳ tài chính</h3>
+        <h3 class="display" style="padding-right:28px;">Xác nhận chốt kỳ tài chính</h3>
         <p>Tất cả <strong>${students.length} học sinh</strong> đã đóng đủ học phí <strong>${getMonthLabel(monthKey)}</strong>.<br>Hệ thống sẽ chốt kỳ và tự động xuất file Excel theo dõi học phí cho lớp <strong>${escapeHtml(cls.name)}</strong>.</p>
         <div class="modal-actions">
           <button class="cancel" onclick="closeModal()">Huỷ</button>
-          <button class="confirm" id="confirmFinanceSettle">✅ Xác nhận chốt kỳ & Xuất Excel</button>
+          <button class="confirm" id="confirmFinanceSettle">Xác nhận chốt kỳ & Xuất Excel</button>
         </div>
       </div>`);
     document.getElementById('confirmFinanceSettle').addEventListener('click', () => {
       localStorage.setItem(`fin_settled__${cls.id}__${monthKey}`, 'true');
       closeModal();
-      showToast(`✅ Đã chốt kỳ tài chính ${getMonthLabel(monthKey)} thành công! Đang tải file Excel...`);
+      showToast(`Đã chốt kỳ tài chính ${getMonthLabel(monthKey)} thành công! Đang tải file Excel...`);
       renderFinanceSettleBar(students, cls);
       exportClassExcel(monthKey);
     });
@@ -5313,7 +5322,7 @@ function renderAssistantTable(students, cls) {
   if (students.length === 0) {
     container.innerHTML = `
       <div style="padding:40px 16px;text-align:center;color:var(--text-muted);">
-        <div style="font-size:28px;margin-bottom:8px;">🔍</div>
+        <div style="font-size:28px;margin-bottom:8px;color:var(--text-muted);">${I('search')}</div>
         <div style="font-size:14px;font-weight:600;color:var(--text-primary);">Không tìm thấy học sinh nào</div>
         <div style="font-size:12.5px;margin-top:4px;">Thử tìm kiếm với từ khoá khác hoặc thêm học sinh vào lớp <strong>${escapeHtml(cls.name)}</strong>.</div>
       </div>
@@ -5330,9 +5339,9 @@ function renderAssistantTable(students, cls) {
   students.forEach((s, idx) => {
     const initials = (s.name || '').trim().split(' ').pop().substring(0, 2).toUpperCase() || 'HS';
     let metaTags = '';
-    if (s.school_class) metaTags += `<span class="student-tag">📚 Lớp ${escapeHtml(s.school_class)}</span>`;
-    if (s.school_name) metaTags += `<span class="student-tag school">🏫 ${escapeHtml(s.school_name)}</span>`;
-    if (s.parent_phone) metaTags += `<span class="student-tag phone"><a href="tel:${escapeHtml(s.parent_phone)}" style="color:inherit;text-decoration:none;">📞 PH: ${escapeHtml(s.parent_phone)}</a></span>`;
+    if (s.school_class) metaTags += `<span class="student-tag">Lớp ${escapeHtml(s.school_class)}</span>`;
+    if (s.school_name) metaTags += `<span class="student-tag school">${escapeHtml(s.school_name)}</span>`;
+    if (s.parent_phone) metaTags += `<span class="student-tag phone"><a href="tel:${escapeHtml(s.parent_phone)}" style="color:inherit;text-decoration:none;">PH: ${escapeHtml(s.parent_phone)}</a></span>`;
 
     // Payment state for current finance month (default: unpaid)
     const payStatus = getPaymentState(cls.id, s.id, monthKey);
@@ -5491,7 +5500,7 @@ function renderAssistantTable(students, cls) {
       const sid = btn.dataset.sid;
       const pmonth = btn.dataset.pmonth;
       setPaymentState(cls.id, sid, pmonth, 'paid');
-      showToast(`✅ Đã thu nợ ${getMonthLabel(pmonth)}!`);
+      showToast(`Đã thu nợ ${getMonthLabel(pmonth)}!`);
 
       // Re-render table, badge and settle bar
       renderAssistantTable(students, cls);
@@ -5552,14 +5561,14 @@ function openStudentNoteModal(studentId, targetDate = null) {
           <div class="ta-note-list-item${isActive ? ' active' : ''}" data-date="${n.date}" data-src="direct">
             <div class="ta-note-list-content">
               <div class="ta-note-list-date">
-                ${n.pinned ? '⭐' : '📅'} ${fmtDateVN(n.date)}
+                ${n.pinned ? I('starFill') + ' ' : ''}${fmtDateVN(n.date)}
                 ${n.pinned ? '<span class="ta-note-pinned-badge">Ghim</span>' : ''}
               </div>
               <div class="ta-note-list-text">${escapeHtml(n.text)}</div>
             </div>
             <div class="ta-note-list-actions">
-              <button type="button" class="btn-pin-note${n.pinned ? ' pinned' : ''}" data-date="${n.date}" title="${n.pinned ? 'Bỏ ghim' : 'Ghim ghi chú này'}" onclick="toggleStudentNotePinned('${student.id}', '${n.date}', event)">${n.pinned ? '⭐' : '☆'}</button>
-              <button type="button" class="btn-del-note-mini" data-date="${n.date}" title="Xoá ghi chú ngày này" onclick="deleteStudentDatedNote('${student.id}', '${n.date}', event)">🗑</button>
+              <button type="button" class="btn-pin-note${n.pinned ? ' pinned' : ''}" data-date="${n.date}" title="${n.pinned ? 'Bỏ ghim' : 'Ghim ghi chú này'}" onclick="toggleStudentNotePinned('${student.id}', '${n.date}', event)">${n.pinned ? I('starFill') : I('star')}</button>
+              <button type="button" class="btn-del-note-mini" data-date="${n.date}" title="Xoá ghi chú ngày này" onclick="deleteStudentDatedNote('${student.id}', '${n.date}', event)" aria-label="Xoá ghi chú">${I('trash')}</button>
             </div>
           </div>
         `;
@@ -5572,7 +5581,7 @@ function openStudentNoteModal(studentId, targetDate = null) {
           <div class="ta-note-list-item att-source${isActive ? ' active' : ''}" data-date="${a.date}" data-src="attendance">
             <div class="ta-note-list-content">
               <div class="ta-note-list-date" style="color:var(--accent);">
-                📋 ${fmtDateVN(a.date)}
+                ${fmtDateVN(a.date)}
                 <span class="${a.is_present ? 'hist-badge-pres' : 'hist-badge-abs'}" style="font-size:9px;padding:1px 5px;">${a.is_present ? 'Có mặt' : 'Vắng'}</span>
               </div>
               <div class="ta-note-list-text">${escapeHtml(a.text)}</div>
@@ -5590,7 +5599,7 @@ function openStudentNoteModal(studentId, targetDate = null) {
       const attNote = attendanceNotes.find(a => a.date === date);
       return `
         <div class="ta-note-right-empty">
-          <div style="font-size:28px;">📋</div>
+          <div style="font-size:28px;color:var(--text-muted);">${I('notebook')}</div>
           <div style="font-weight:600;color:var(--text-primary);font-size:13.5px;">${fmtDateVN(date)} — Ghi chú điểm danh</div>
           <div style="font-size:13px;line-height:1.6;margin-top:6px;color:var(--text-primary);border:1px solid var(--border);background:var(--bg-input);border-radius:8px;padding:12px;text-align:left;width:100%;">${escapeHtml(attNote ? attNote.text : noteText)}</div>
           <div style="font-size:11.5px;color:var(--text-muted);margin-top:6px;">Ghi chú điểm danh chỉ xem được, không chỉnh sửa ở đây.</div>
@@ -5599,26 +5608,26 @@ function openStudentNoteModal(studentId, targetDate = null) {
     }
     return `
       <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
-        <label style="font-size:12px;font-weight:600;color:var(--text-primary);white-space:nowrap;">📅 Ngày ghi chú:</label>
+        <label style="font-size:12px;font-weight:600;color:var(--text-primary);white-space:nowrap;">Ngày ghi chú:</label>
         <input type="date" id="taNoteDateInput" value="${date}" style="padding:4px 8px;font-size:12.5px;border-radius:6px;border:1px solid var(--border);background:var(--bg-input);color:var(--text-primary);font-family:'IBM Plex Mono',monospace;flex:1;">
       </div>
       <textarea id="taNoteTextarea" rows="5" style="width:100%;height:120px;resize:none;font-size:13px;padding:10px;border-radius:8px;border:1px solid var(--border);line-height:1.5;background:var(--bg-input);color:var(--text-primary);font-family:'Inter',sans-serif;" placeholder="Nhập lưu ý cho ngày này...">${escapeHtml(noteText)}</textarea>
       <div>
         <div style="font-size:11px;color:var(--text-muted);font-weight:600;margin-bottom:6px;">Gợi ý 1-chạm:</div>
         <div class="ta-preset-chips">
-          <button type="button" class="ta-chip-btn" onclick="appendTaNote('🌟 Hoàn thành bài tập đầy đủ')">🌟 Làm bài tốt</button>
-          <button type="button" class="ta-chip-btn" onclick="appendTaNote('⚠️ Chưa hoàn thành bài tập về nhà')">⚠️ Chưa làm BTVN</button>
-          <button type="button" class="ta-chip-btn" onclick="appendTaNote('💡 Tiếp thu bài rất nhanh & tích cực')">💡 Tiếp thu tốt</button>
-          <button type="button" class="ta-chip-btn" onclick="appendTaNote('📢 Cần tập trung hơn trong giờ học')">📢 Cần tập trung</button>
-          <button type="button" class="ta-chip-btn" onclick="appendTaNote('💰 Đã đóng đủ học phí')">💰 Đã nộp HF</button>
-          <button type="button" class="ta-chip-btn" onclick="appendTaNote('⏳ Chưa đóng học phí tháng này')">⏳ Chưa nộp HF</button>
-          <button type="button" class="ta-chip-btn" onclick="appendTaNote('⏰ Đến lớp muộn 15 phút')">⏰ Đến muộn</button>
-          <button type="button" class="ta-chip-btn" onclick="appendTaNote('📞 Cần liên hệ trao đổi với phụ huynh')">📞 Gọi PH</button>
+          <button type="button" class="ta-chip-btn" onclick="appendTaNote('Hoàn thành bài tập đầy đủ')">Làm bài tốt</button>
+          <button type="button" class="ta-chip-btn" onclick="appendTaNote('Chưa hoàn thành bài tập về nhà')">Chưa làm BTVN</button>
+          <button type="button" class="ta-chip-btn" onclick="appendTaNote('Tiếp thu bài rất nhanh & tích cực')">Tiếp thu tốt</button>
+          <button type="button" class="ta-chip-btn" onclick="appendTaNote('Cần tập trung hơn trong giờ học')">Cần tập trung</button>
+          <button type="button" class="ta-chip-btn" onclick="appendTaNote('Đã đóng đủ học phí')">Đã nộp HF</button>
+          <button type="button" class="ta-chip-btn" onclick="appendTaNote('Chưa đóng học phí tháng này')">Chưa nộp HF</button>
+          <button type="button" class="ta-chip-btn" onclick="appendTaNote('Đến lớp muộn 15 phút')">Đến muộn</button>
+          <button type="button" class="ta-chip-btn" onclick="appendTaNote('Cần liên hệ trao đổi với phụ huynh')">Gọi PH</button>
         </div>
       </div>
       <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:auto;">
         <button type="button" id="btnSaveTaNote" style="background:linear-gradient(135deg,#8B5CF6,#6366F1);color:#fff;border:none;border-radius:8px;padding:8px 18px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;display:inline-flex;align-items:center;gap:6px;">
-          💾 Lưu ghi chú ngày này
+          Lưu ghi chú ngày này
         </button>
       </div>
     `;
@@ -5649,7 +5658,7 @@ function openStudentNoteModal(studentId, targetDate = null) {
       <div class="ta-note-modal-split">
         <!-- LEFT: Timeline list -->
         <div class="ta-note-left-panel">
-          <div class="ta-note-left-header">🕒 Nhật ký (${totalCount})</div>
+          <div class="ta-note-left-header">Nhật ký (${totalCount})</div>
           <div class="ta-note-list" id="taNoteLeftList">
             ${buildLeftListHTML(activeDate)}
           </div>
@@ -5658,7 +5667,7 @@ function openStudentNoteModal(studentId, targetDate = null) {
         <!-- RIGHT: Editor -->
         <div class="ta-note-right-panel">
           <div class="ta-note-right-header">
-            <span id="taRightHeaderLabel">✏️ ${activeDate ? `Ngày ${fmtDateVN(activeDate)}` : 'Chọn ngày bên trái để xem / sửa'}</span>
+            <span id="taRightHeaderLabel">${activeDate ? `Ngày ${fmtDateVN(activeDate)}` : 'Chọn ngày bên trái để xem / sửa'}</span>
             <span style="font-size:10.5px;color:var(--text-muted);">Tối đa 1000 ký tự</span>
           </div>
           <div class="ta-note-right-body" id="taNoteRightBody">
@@ -5696,7 +5705,7 @@ function openStudentNoteModal(studentId, targetDate = null) {
 
         // Update header
         const headerLabel = document.getElementById('taRightHeaderLabel');
-        if (headerLabel) headerLabel.textContent = `✏️ Ngày ${fmtDateVN(date)}`;
+        if (headerLabel) headerLabel.textContent = `Ngày ${fmtDateVN(date)}`;
 
         // Rebuild right body
         const rightBody = document.getElementById('taNoteRightBody');
@@ -5718,7 +5727,7 @@ function openStudentNoteModal(studentId, targetDate = null) {
         const ta = document.getElementById('taNoteTextarea');
         if (ta) ta.value = noteForNewDate;
         const headerLabel = document.getElementById('taRightHeaderLabel');
-        if (headerLabel) headerLabel.textContent = `✏️ Ngày ${fmtDateVN(newDate)}`;
+        if (headerLabel) headerLabel.textContent = `Ngày ${fmtDateVN(newDate)}`;
       });
     }
     const saveBtn = document.getElementById('btnSaveTaNote');
@@ -5748,7 +5757,7 @@ function openStudentNoteModal(studentId, targetDate = null) {
         wireRightPanel();
       }
       const headerLabel = document.getElementById('taRightHeaderLabel');
-      if (headerLabel) headerLabel.textContent = `✏️ Ngày ${fmtDateVN(newDate)}`;
+      if (headerLabel) headerLabel.textContent = `Ngày ${fmtDateVN(newDate)}`;
     });
   }
 
@@ -5830,7 +5839,7 @@ async function saveStudentNoteForDate(studentId, dateStr, noteText) {
     showToast(err.message || 'Lỗi khi lưu ghi chú.', 'error');
     if (btn) {
       btn.disabled = false;
-      btn.textContent = '💾 Lưu ghi chú ngày này';
+      btn.textContent = 'Lưu ghi chú ngày này';
     }
   }
 }
@@ -5920,7 +5929,7 @@ async function toggleStudentNotePinned(studentId, dateStr, event) {
       st.notes = updated.notes !== undefined ? updated.notes : serialized;
     }
 
-    showToast(willPin ? `Đã ghim ghi chú ngày ${fmtDateVN(dateStr)} ⭐` : `Đã bỏ ghim ghi chú ngày ${fmtDateVN(dateStr)}`);
+    showToast(willPin ? `Đã ghim ghi chú ngày ${fmtDateVN(dateStr)} ` : `Đã bỏ ghim ghi chú ngày ${fmtDateVN(dateStr)}`);
     openStudentNoteModal(studentId, dateStr);
 
     if (currentViewMode === 'assistant') {
@@ -5953,7 +5962,7 @@ async function openSettlePeriodModal() {
     showModal(`
       <div class="modal-box modal-box-large">
         <button type="button" class="modal-close-btn" onclick="closeModal()" title="Đóng">&times;</button>
-        <h3 class="display" style="padding-right:28px;">🔒 Chốt doanh thu kỳ này</h3>
+        <h3 class="display" style="padding-right:28px;">Chốt doanh thu kỳ này</h3>
         <p>Báo cáo & đóng kỳ doanh thu cho lớp <strong>${escapeHtml(cls.name)}</strong>. Sau khi chốt, doanh thu kỳ mới sẽ bắt đầu từ 0₫.</p>
 
         <div style="background:var(--bg-input);border:1px solid var(--border);border-radius:var(--radius-xs);padding:14px;margin-bottom:16px;">
@@ -5968,7 +5977,7 @@ async function openSettlePeriodModal() {
             </div>
           </div>
           <div style="font-size:11.5px;color:var(--text-secondary);">
-            📅 Khoảng thời gian: <strong>${revStatus.earliest_unsettled_date ? fmtDateVN(revStatus.earliest_unsettled_date) : '—'}</strong> đến <strong>${revStatus.latest_unsettled_date ? fmtDateVN(revStatus.latest_unsettled_date) : '—'}</strong>
+            Khoảng thời gian: <strong>${revStatus.earliest_unsettled_date ? fmtDateVN(revStatus.earliest_unsettled_date) : '—'}</strong> đến <strong>${revStatus.latest_unsettled_date ? fmtDateVN(revStatus.latest_unsettled_date) : '—'}</strong>
           </div>
         </div>
 
@@ -5990,7 +5999,7 @@ async function openSettlePeriodModal() {
 
           <div class="modal-actions">
             <button type="button" class="cancel" onclick="closeModal()">Huỷ</button>
-            <button type="submit" class="confirm" id="confirmSettleBtn">🔒 Xác nhận Chốt & Xuất PDF</button>
+            <button type="submit" class="confirm" id="confirmSettleBtn">Xác nhận Chốt & Xuất PDF</button>
           </div>
         </form>
       </div>
@@ -6033,7 +6042,7 @@ async function openSettlePeriodModal() {
       } catch (err) {
         showToast(err.message || 'Lỗi khi chốt kỳ doanh thu.', 'error');
         confirmBtn.disabled = false;
-        confirmBtn.textContent = '🔒 Xác nhận Chốt & Xuất PDF';
+        confirmBtn.textContent = 'Xác nhận Chốt & Xuất PDF';
       }
     });
   } catch (err) {
@@ -6052,11 +6061,11 @@ async function openPeriodHistoryModal() {
 
     let tableRowsHTML = '';
     if (periods.length === 0) {
-      tableRowsHTML = `<tr><td colspan="5" style="text-align:center;padding:24px;color:var(--text-muted);">Chưa có kỳ doanh thu nào được chốt trong lịch sử.<br>Khi đến kỳ, bạn bấm "🔒 Chốt kỳ" để lưu lại báo cáo.</td></tr>`;
+      tableRowsHTML = `<tr><td colspan="5" style="text-align:center;padding:24px;color:var(--text-muted);">Chưa có kỳ doanh thu nào được chốt trong lịch sử.<br>Khi đến kỳ, bạn bấm "Chốt kỳ" để lưu lại báo cáo.</td></tr>`;
     } else {
       periods.forEach((p, idx) => {
         const dateRangeStr = (p.start_date && p.end_date)
-          ? `${fmtDateVN(p.start_date)} ➔ ${fmtDateVN(p.end_date)}`
+          ? `${fmtDateVN(p.start_date)} ${fmtDateVN(p.end_date)}`
           : '—';
         const closedDateStr = p.closed_at ? new Date(p.closed_at).toLocaleString('vi-VN') : '—';
 
@@ -6064,8 +6073,8 @@ async function openPeriodHistoryModal() {
           <tr>
             <td>
               <div style="font-weight:700;color:var(--text-primary);font-size:13px;">${escapeHtml(p.period_name)}</div>
-              <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">📅 ${dateRangeStr}</div>
-              ${p.notes ? `<div style="font-size:11px;color:var(--accent);margin-top:2px;">📝 ${escapeHtml(p.notes)}</div>` : ''}
+              <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">${dateRangeStr}</div>
+              ${p.notes ? `<div style="font-size:11px;color:var(--accent);margin-top:2px;">${escapeHtml(p.notes)}</div>` : ''}
             </td>
             <td style="text-align:center;font-family:'IBM Plex Mono',monospace;font-weight:600;">${p.session_count} buổi</td>
             <td style="text-align:right;font-family:'IBM Plex Mono',monospace;font-weight:700;color:var(--success);font-size:13.5px;">${fmtVND(p.total_revenue)}</td>
@@ -6073,10 +6082,10 @@ async function openPeriodHistoryModal() {
             <td style="text-align:right;">
               <div style="display:flex;gap:6px;justify-content:flex-end;">
                 <button type="button" class="btn-table-action" onclick="exportPeriodPDF('${p.id}')" title="Xuất lại file PDF chuẩn Rocket Learners cho kỳ này">
-                  📄 Xuất PDF
+                  Xuất PDF
                 </button>
                 <button type="button" class="btn-table-action undo" onclick="promptReopenPeriod('${p.id}', '${escapeHtml(p.period_name)}')" title="Hoàn tác mở lại kỳ này nếu ấn nhầm">
-                  ↩️ Mở lại
+                  Mở lại
                 </button>
               </div>
             </td>
@@ -6090,7 +6099,7 @@ async function openPeriodHistoryModal() {
         <button type="button" class="modal-close-btn" onclick="closeModal()" title="Đóng">&times;</button>
         <div style="display:flex;align-items:center;justify-content:space-between;padding-right:28px;margin-bottom:12px;">
           <div>
-            <h3 class="display" style="margin:0;font-size:18px;">📊 Lịch sử các kỳ doanh thu đã chốt</h3>
+            <h3 class="display" style="margin:0;font-size:18px;">Lịch sử các kỳ doanh thu đã chốt</h3>
             <p style="margin:4px 0 0;font-size:12.5px;color:var(--text-secondary);">Lớp: <strong>${escapeHtml(cls.name)}</strong> · ${periods.length} kỳ trong lịch sử</p>
           </div>
         </div>
@@ -6123,7 +6132,7 @@ function promptReopenPeriod(periodId, periodName) {
   showModal(`
     <div class="modal-box">
       <button type="button" class="modal-close-btn" onclick="closeModal()" title="Đóng">&times;</button>
-      <h3 class="display" style="padding-right:28px;">↩️ Hoàn tác mở lại kỳ</h3>
+      <h3 class="display" style="padding-right:28px;">Hoàn tác mở lại kỳ</h3>
       <p>Bạn có chắc muốn mở lại <strong>"${periodName}"</strong>?<br>
       Toàn bộ các buổi học trong kỳ này sẽ được trả về kỳ hiện tại để tính doanh thu tiếp tục.</p>
       <div class="modal-actions">
@@ -6158,7 +6167,7 @@ function generateClassPDFReport({ cls, students, sessions, periodTitle, totalRev
       <td style="text-align:center;">${i + 1}</td>
       <td>
         <div style="font-weight:600;font-size:13px;">${escapeHtml(s.name)}</div>
-        ${s.school_name || s.school_class ? `<div style="font-size:11px;color:#666;margin-top:2px;">🏫 ${escapeHtml(s.school_name || '')} ${s.school_class ? `· Lớp ${escapeHtml(s.school_class)}` : ''}</div>` : ''}
+        ${s.school_name || s.school_class ? `<div style="font-size:11px;color:#666;margin-top:2px;">${escapeHtml(s.school_name || '')} ${s.school_class ? `· Lớp ${escapeHtml(s.school_class)}` : ''}</div>` : ''}
       </td>
       <td style="font-family:monospace;font-size:12px;">${escapeHtml(s.parent_phone || '—')}</td>
       <td style="text-align:right;font-family:monospace;font-weight:600;color:#2F6E4F;">${fmtVND(s.price_per_session)}</td>
@@ -6171,10 +6180,10 @@ function generateClassPDFReport({ cls, students, sessions, periodTitle, totalRev
     const presentRecords = records.filter(r => r.is_present);
     const isAllAbsent = presentRecords.length === 0;
     const sessionDetails = isAllAbsent
-      ? `<span style="color:#C0392B;font-weight:600;">🚫 Nghỉ toàn lớp — Lý do: ${escapeHtml(s.absence_reason || 'Vắng cả lớp')}</span>`
+      ? `<span style="color:#C0392B;font-weight:600;">Nghỉ toàn lớp — Lý do: ${escapeHtml(s.absence_reason || 'Vắng cả lớp')}</span>`
       : records.map(p => {
           const status = p.is_present ? '' : ' <span style="color:#C0392B;font-size:10.5px;font-weight:600;">[Vắng]</span>';
-          const noteText = p.note ? ` <em style="color:#D35400;font-size:11px;">(💬 ${escapeHtml(p.note)})</em>` : '';
+          const noteText = p.note ? ` <em style="color:#D35400;font-size:11px;">(${escapeHtml(p.note)})</em>` : '';
           return `${escapeHtml(p.student_name_snapshot)}${status}${noteText}`;
         }).join(', ');
     const presentCount = presentRecords.length;
@@ -6371,7 +6380,7 @@ function generateClassPDFReport({ cls, students, sessions, periodTitle, totalRev
     </div>
     <h1>BÁO CÁO ĐIỂM DANH & DOANH THU</h1>
     <div class="class-title">Lớp: ${escapeHtml(cls.name)}</div>
-    ${periodTitle ? `<div class="period-badge">🏷️ ${escapeHtml(periodTitle)}</div>` : ''}
+    ${periodTitle ? `<div class="period-badge">${escapeHtml(periodTitle)}</div>` : ''}
     <div class="subtitle">Giáo viên phụ trách: <strong>${escapeHtml(currentUser ? currentUser.full_name : '')}</strong></div>
     <div class="export-date">Ngày xuất: ${new Date().toLocaleString('vi-VN')}</div>
   </div>
@@ -6501,7 +6510,7 @@ async function exportStudentPDF(studentId) {
       const rec = sess.studentRecord;
       const isPresent = rec && rec.is_present;
       const statusColor = isPresent ? '#2F6E4F' : '#C0392B';
-      const statusText = isPresent ? '✅ Có mặt' : '❌ Vắng';
+      const statusText = isPresent ? 'Có mặt' : 'Vắng';
       const noteText = rec && rec.note ? rec.note.trim() : '';
       sessionRows += `<tr style="background:${idx % 2 === 0 ? '#faf8f5' : '#ffffff'}">
         <td style="text-align:center;font-family:monospace;font-weight:600;">${fmtDateVN(sess.session_date)}</td>
@@ -6515,7 +6524,7 @@ async function exportStudentPDF(studentId) {
     if (datedNotes.length > 0) {
       datedNotes.forEach((n, idx) => {
         noteRows += `<tr style="background:${idx % 2 === 0 ? '#faf8f5' : '#ffffff'}">
-          <td style="font-family:monospace;font-size:12px;font-weight:600;white-space:nowrap;">${fmtDateVN(n.date)}${n.pinned ? ' ⭐' : ''}</td>
+          <td style="font-family:monospace;font-size:12px;font-weight:600;white-space:nowrap;">${fmtDateVN(n.date)}${n.pinned ? ' ' : ''}</td>
           <td style="font-size:12.5px;line-height:1.45;">${escapeHtml(n.text)}</td>
         </tr>`;
       });
@@ -6595,7 +6604,7 @@ async function exportStudentPDF(studentId) {
       </div>
     </div>
     <div class="header-right">
-      <div class="report-title">📄 Báo cáo học sinh cá nhân</div>
+      <div class="report-title">Báo cáo học sinh cá nhân</div>
       <div class="export-date">Xuất ngày: ${now.toLocaleString('vi-VN')}</div>
     </div>
   </div>
@@ -6606,12 +6615,12 @@ async function exportStudentPDF(studentId) {
     <div class="student-info">
       <h2>${escapeHtml(student.name)}</h2>
       <div class="student-meta">
-        <span>🏢 Lớp học: <strong class="class-badge">${escapeHtml(cls.name)}</strong></span>
-        ${student.school_class ? `<span>📚 Lớp trường: <strong>${escapeHtml(student.school_class)}</strong></span>` : ''}
-        ${student.school_name ? `<span>🏫 ${escapeHtml(student.school_name)}</span>` : ''}
-        ${student.parent_phone ? `<span>📞 PH: <strong>${escapeHtml(student.parent_phone)}</strong></span>` : ''}
-        <span>💰 Học phí: <strong>${fmtVND(student.price_per_session)}/buổi</strong></span>
-        <span>👨‍🏫 GV: ${escapeHtml(currentUser ? currentUser.full_name : '—')}</span>
+        <span>Lớp học: <strong class="class-badge">${escapeHtml(cls.name)}</strong></span>
+        ${student.school_class ? `<span>Lớp trường: <strong>${escapeHtml(student.school_class)}</strong></span>` : ''}
+        ${student.school_name ? `<span>${escapeHtml(student.school_name)}</span>` : ''}
+        ${student.parent_phone ? `<span>PH: <strong>${escapeHtml(student.parent_phone)}</strong></span>` : ''}
+        <span>Học phí: <strong>${fmtVND(student.price_per_session)}/buổi</strong></span>
+        <span>GV: ${escapeHtml(currentUser ? currentUser.full_name : '—')}</span>
       </div>
     </div>
   </div>
@@ -6625,7 +6634,7 @@ async function exportStudentPDF(studentId) {
   </div>
 
   <!-- Attendance History -->
-  <h3>📊 Lịch sử điểm danh (${studentSessions.length} buổi)</h3>
+  <h3>Lịch sử điểm danh (${studentSessions.length} buổi)</h3>
   ${studentSessions.length > 0 ? `
   <table>
     <thead>
@@ -6645,7 +6654,7 @@ async function exportStudentPDF(studentId) {
   </div>
 
   <!-- Dated Notes -->
-  <h3>📝 Nhật ký lưu ý (${datedNotes.length} ghi chú)</h3>
+  <h3>Nhật ký lưu ý (${datedNotes.length} ghi chú)</h3>
   ${datedNotes.length > 0 ? `
   <table>
     <thead><tr><th style="width:130px;">Ngày</th><th>Nội dung</th></tr></thead>
@@ -6772,7 +6781,7 @@ async function exportStudentExcel(studentId) {
         sheet2Data.push([
           n.date,
           n.text,
-          n.pinned ? 'Đã ghim ⭐' : '',
+          n.pinned ? 'Đã ghim ' : '',
         ]);
       });
     } else {
@@ -6791,7 +6800,7 @@ async function exportStudentExcel(studentId) {
     const dateStr = now.toLocaleDateString('vi-VN').replace(/\//g, '-');
     XLSXLib.writeFile(wb, `BaoCao_${safeName}_${dateStr}.xlsx`);
 
-    showToast(`✅ Đã tải file Excel cho "${student.name}"!`);
+    showToast(`Đã tải file Excel cho "${student.name}"!`);
   } catch (err) {
     showToast('Lỗi khi xuất Excel: ' + (err.message || ''), 'error');
   }
@@ -7043,7 +7052,7 @@ async function exportClassExcel(targetMonthKey) {
     const safeCls = (cls.name || 'Lop').replace(/[^a-zA-Z0-9À-ỹ\s]/g, '').replace(/\s+/g, '_');
     XLSXLib.writeFile(wb, `BaoCao_Lop_${safeCls}_${dateStr}.xlsx`);
 
-    showToast(`✅ Đã tải file Excel lớp "${cls.name}"!`);
+    showToast(`Đã tải file Excel lớp "${cls.name}"!`);
   } catch (err) {
     console.error('Error exporting class Excel:', err);
     showToast('Lỗi khi xuất Excel lớp: ' + (err.message || ''), 'error');

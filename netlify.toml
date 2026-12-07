@@ -3,10 +3,11 @@
 [build]
   publish = "."
 
-# Direct root to the main frontend application
+# Root shows the marketing landing page; its login buttons open the app at
+# /front-end/diem-danh-lop-hoc.html (still reachable directly for existing users).
 [[redirects]]
   from = "/"
-  to = "/front-end/diem-danh-lop-hoc.html"
+  to = "/marketing/index.html"
   status = 200
 
 # Proxy /api requests to your live backend on Render

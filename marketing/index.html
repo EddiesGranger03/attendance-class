@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rocket Learners — Sổ điểm danh và tính học phí cho giáo viên</title>
+<meta name="description" content="Chạm tên học sinh, sổ tự cộng học phí. Chốt sổ cuối tháng và xuất báo cáo PDF hoặc Excel. Sổ điểm danh trực tuyến cho gia sư và giáo viên.">
+<meta name="theme-color" content="#16295F">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rocket Learners — Chạm tên học sinh, sổ tự cộng học phí">
+<meta property="og:description" content="Sổ điểm danh trực tuyến cho gia sư và giáo viên: điểm danh, tính học phí, chốt sổ và xuất báo cáo.">
+<meta property="og:image" content="/image/logo.png">
+<link rel="icon" type="image/png" href="/image/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,700;1,800&family=Patrick+Hand&display=swap" rel="stylesheet">
+<!--
+  ĐỔI LINK ĐĂNG NHẬP: tìm "/front-end/diem-danh-lop-hoc.html" (tất cả nút đăng nhập)
+  và thay bằng đường dẫn mới của app khi bạn chuyển app sang địa chỉ khác.
+-->
+<script>
+  // Chỉ bật hiệu ứng vẽ dấu tích khi người dùng không tắt chuyển động.
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('armed');
+</script>
+<style>
+  :root {
+    --paper: #FBFCFF;
+    --rule: #DCE6F7;
+    --ink: #16295F;
+    --ink-2: #44507A;
+    --red: #E0483F;
+    --red-text: #C2352C;
+    --gold: #F2B632;
+    --u: 28px;                 /* một dòng kẻ của vở; mọi khoảng cách đều là bội số của nó */
+    --maxw: 1120px;
+    --pad: 28px;
+  }
+  @media (max-width: 719px) { :root { --u: 24px; } }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { color-scheme: light; scroll-behavior: smooth; scroll-padding-top: calc(var(--u) * 3); }
+  body {
+    position: relative;
+    font-family: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size: 16px;
+    line-height: var(--u);
+    color: var(--ink);
+    background-color: var(--paper);
+    background-image: linear-gradient(to bottom, transparent calc(var(--u) - 1px), var(--rule) calc(var(--u) - 1px));
+    background-size: 100% var(--u);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  /* Lề đỏ kép của vở */
+  body::before {
+    content: "";
+    position: absolute; top: 0; bottom: 0;
+    left: max(10px, calc(50% - var(--maxw) / 2 - 20px));
+    width: 5px;
+    border-left: 1px solid var(--red);
+    border-right: 1px solid var(--red);
+    opacity: 0.6;
+    pointer-events: none;
+  }
+  img, svg { display: block; max-width: 100%; }
+  a { color: inherit; }
+  .wrap { width: min(100% - 2 * var(--pad), var(--maxw)); margin-inline: auto; position: relative; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  .skip { position: absolute; left: 12px; top: -80px; z-index: 10; background: var(--ink); color: #fff; padding: 0 16px; line-height: 48px; border-radius: 6px; text-decoration: none; font-weight: 700; }
+  .skip:focus { top: 12px; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+
+  /* Liên kết: nét bút dạ quang vàng */
+  .link { text-decoration: none; background: linear-gradient(transparent 58%, rgba(242, 182, 50, 0.7) 0); font-weight: 500; padding: 0 2px; transition: background-color 0.15s; }
+  .link:hover { background: var(--gold); }
+
+  /* Nút */
+  .btn { display: inline-flex; align-items: center; justify-content: center; height: calc(var(--u) * 2); padding: 0 24px; border-radius: 6px; font: 700 16px/1 'Be Vietnam Pro', sans-serif; text-decoration: none; background: var(--ink); color: #fff; box-shadow: 0 3px 0 var(--gold); cursor: pointer; transition: background-color 0.15s, transform 0.1s, box-shadow 0.1s; white-space: nowrap; }
+  .btn:hover { background: #1F3A82; }
+  .btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--gold); }
+
+  /* Đầu trang */
+  .top { height: calc(var(--u) * 3); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-style: italic; font-size: 21px; letter-spacing: -0.01em; white-space: nowrap; }
+  .brand img { height: calc(var(--u) * 2); width: auto; }
+  .top nav { display: flex; align-items: center; gap: 22px; }
+  @media (max-width: 719px) { .top .link { display: none; } .brand { font-size: 18px; } }
+
+  /* Hero */
+  .hero { display: grid; gap: calc(var(--u) * 2); padding-top: var(--u); padding-bottom: calc(var(--u) * 3); align-items: start; }
+  h1 { font-weight: 800; font-style: italic; font-size: 36px; line-height: calc(var(--u) * 2); letter-spacing: -0.02em; margin-bottom: var(--u); }
+  .lead { font-size: 18px; max-width: 34em; color: var(--ink-2); margin-bottom: calc(var(--u) * 2); }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0 28px; }
+  .fine { margin-top: var(--u); color: var(--ink-2); font-size: 15px; }
+
+  /* Sổ điểm danh minh họa */
+  .reg { background: #fff; border: 1.5px solid var(--ink); border-radius: 4px; padding: 0 14px 14px; max-width: 520px; width: 100%; }
+  .reg table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .reg caption { text-align: left; font-weight: 700; font-size: 17px; padding: 14px 0 10px; }
+  .reg th, .reg td { border-top: 1px solid var(--rule); padding: 8px 4px; text-align: center; font-size: 14px; line-height: 20px; }
+  .reg thead th { color: var(--ink-2); font-weight: 500; font-size: 13px; border-top: 1.5px solid var(--ink); border-bottom: 1px solid var(--rule); }
+  .reg tbody th, .reg tfoot th { text-align: left; font-weight: 700; }
+  .reg .pr { display: block; font-weight: 400; font-size: 12.5px; color: var(--ink-2); line-height: 16px; }
+  .reg .mark { width: 40px; height: 52px; }
+  .reg .fee { text-align: right; width: 92px; font-weight: 500; }
+  .reg tfoot th, .reg tfoot td { border-top: 1.5px solid var(--ink); font-size: 15px; padding: 12px 4px 6px; }
+  .reg .sum { text-align: right; font-weight: 800; font-size: 18px; }
+  .sum span { position: relative; display: inline-block; padding: 0 2px; }
+  .loop { position: absolute; left: -12px; top: -10px; width: calc(100% + 24px); height: calc(100% + 20px); overflow: visible; }
+  .loop path { fill: none; stroke: var(--red); stroke-width: 2; stroke-linecap: round; }
+  .tick { width: 28px; height: 28px; margin: 0 auto; overflow: visible; }
+  .tick path { fill: none; stroke: var(--red); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+
+  .note { display: flex; align-items: flex-start; gap: 8px; margin-top: var(--u); font-family: 'Patrick Hand', cursive; font-size: 23px; line-height: var(--u); color: var(--red-text); max-width: 520px; }
+  .note svg { width: 44px; height: 40px; flex: none; margin-top: -6px; }
+  .note path { fill: none; stroke: var(--red); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* Vẽ dấu tích: khoảnh khắc chuyển động duy nhất của trang */
+  .armed .tick path, .armed .loop path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .armed.go .tick path { stroke-dashoffset: 0; transition: stroke-dashoffset 0.3s ease-out var(--d); }
+  .armed.go .loop path { stroke-dashoffset: 0; transition: stroke-dashoffset 0.55s ease-in-out var(--d); }
+  .armed .fx { opacity: 0; }
+  .armed.go .fx { opacity: 1; transition: opacity 0.35s ease var(--d); }
+
+  /* Khối nội dung */
+  section { padding-block: calc(var(--u) * 2) calc(var(--u) * 2); }
+  h2 { font-weight: 800; font-style: italic; font-size: 28px; line-height: calc(var(--u) * 2); letter-spacing: -0.015em; margin-bottom: var(--u); }
+  h3 { font-size: 18px; line-height: var(--u); font-weight: 700; }
+
+  .items { display: grid; gap: var(--u) 0; }
+  .item { display: grid; gap: 0 calc(var(--u) * 2); }
+  .item p { color: var(--ink-2); max-width: 36em; }
+
+  .steps { display: grid; gap: var(--u); list-style: none; }
+  .steps li p { color: var(--ink-2); }
+  .num { font-family: 'Patrick Hand', cursive; font-size: calc(var(--u) * 2); line-height: calc(var(--u) * 2); color: var(--red-text); }
+
+  .faq details { border: 0; }
+  .faq summary { display: flex; justify-content: space-between; gap: 16px; padding: calc(var(--u) / 2) 0; min-height: calc(var(--u) * 2); cursor: pointer; font-weight: 700; font-size: 17px; list-style: none; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; font-family: 'Patrick Hand', cursive; font-size: 26px; line-height: var(--u); color: var(--red-text); flex: none; }
+  .faq details[open] summary::after { content: "−"; }
+  .faq details p { color: var(--ink-2); max-width: 40em; padding-bottom: calc(var(--u) / 2); }
+
+  /* Dải cuối trang */
+  .band { background: var(--ink); color: #fff; margin-top: calc(var(--u) * 2); }
+  .band .wrap { padding-block: calc(var(--u) * 3) var(--u); }
+  .band h2 { max-width: 15em; margin-bottom: var(--u); font-size: 30px; }
+  .band p { color: #C8D2F0; margin-bottom: calc(var(--u) * 1.5); }
+  .band .btn { background: var(--gold); color: var(--ink); box-shadow: 0 3px 0 #B98512; }
+  .band .btn:hover { background: #FFC94D; }
+  .band :focus-visible { outline-color: var(--gold); }
+  .band .contact { margin: calc(var(--u) * 2) 0 0; max-width: 34em; color: #C8D2F0; }
+  .band .contact a { color: #fff; text-decoration: none; background: linear-gradient(transparent 62%, rgba(242, 182, 50, 0.55) 0); font-weight: 500; overflow-wrap: anywhere; }
+  .band .contact a:hover { background: var(--gold); color: var(--ink); }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 24px; margin-top: calc(var(--u) * 2); padding-top: var(--u); border-top: 1px solid rgba(255, 255, 255, 0.2); color: #AEB9DE; font-size: 14px; }
+
+  @media (min-width: 720px) {
+    h1 { font-size: 50px; }
+    h2 { font-size: 34px; }
+    .item { grid-template-columns: 1fr 1.7fr; }
+    .steps { grid-template-columns: repeat(3, 1fr); gap: 0 calc(var(--u) * 2); }
+    .band h2 { font-size: 38px; }
+  }
+  @media (min-width: 960px) {
+    .hero { grid-template-columns: 1.05fr 0.95fr; gap: calc(var(--u) * 2) calc(var(--u) * 3); }
+    h1 { font-size: 54px; }
+  }
+  h1, h2, .note { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  @media (max-width: 719px) {
+    .brand { font-size: 16px; gap: 8px; }
+    .brand img { height: 40px; }
+    .top .btn { padding: 0 16px; }
+    .reg { padding-inline: 10px; }
+    .reg th, .reg td { font-size: 13px; padding-inline: 2px; }
+    .reg thead th { font-size: 12px; }
+    .reg .mark { width: 40px; }
+    .reg .fee { width: 74px; }
+    .actions { gap: var(--u) 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition-duration: 0.01ms !important; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Bỏ qua, tới nội dung chính</a>
+
+<header class="wrap top">
+  <a class="brand" href="#top"><img src="/image/logo.png" alt="" width="56" height="56"><span>Rocket Learners</span></a>
+  <nav aria-label="Điều hướng chính">
+    <a class="link" href="#viec-app-lam">Tính năng</a>
+    <a class="link" href="#hoi-dap">Hỏi đáp</a>
+    <a class="btn" href="/front-end/diem-danh-lop-hoc.html">Đăng nhập</a>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="wrap hero" id="top">
+    <div>
+      <h1>Chạm tên học sinh. Sổ tự cộng học phí.</h1>
+      <p class="lead">Rocket Learners là sổ điểm danh trực tuyến cho gia sư và giáo viên. Chạm vào học sinh có mặt, app tính học phí từng em và tổng cả lớp. Cuối tháng, chốt sổ và xuất báo cáo PDF hoặc Excel.</p>
+      <div class="actions">
+        <a class="btn" href="/front-end/diem-danh-lop-hoc.html">Đăng nhập để điểm danh</a>
+        <a class="link" href="#viec-app-lam">Xem app làm được gì</a>
+      </div>
+      <p class="fine">Dùng ngay trên trình duyệt, không cần cài đặt.</p>
+    </div>
+
+    <div>
+      <div class="reg">
+        <table>
+          <caption>Lớp Tiếng Anh 6A <span class="pr" style="display:inline;font-weight:400">(số liệu minh họa)</span></caption>
+          <thead>
+            <tr><th scope="col" style="text-align:left">Học sinh</th><th scope="col">12/11</th><th scope="col">14/11</th><th scope="col">16/11</th><th scope="col" style="text-align:right">Học phí</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Minh An<span class="pr">150.000₫ mỗi buổi</span></th>
+              <td class="mark"><svg class="tick" viewBox="0 0 28 28" aria-hidden="true" style="--d:400ms"><path d="M4 15 L10 22 C14 14 19 8 25 4" pathLength="1"/></svg><span class="sr">có mặt</span></td>
+              <td class="mark"><svg class="tick" viewBox="0 0 28 28" aria-hidden="true" style="--d:510ms;transform:rotate(-5deg)"><path d="M4 15 L10 22 C14 14 19 8 25 4" pathLength="1"/></svg><span class="sr">có mặt</span></td>
+              <td class="mark"><svg class="tick" viewBox="0 0 28 28" aria-hidden="true" style="--d:620ms;transform:rotate(4deg)"><path d="M4 15 L10 22 C14 14 19 8 25 4" pathLength="1"/></svg><span class="sr">có mặt</span></td>
+              <td class="fee fx" style="--d:870ms">450.000₫</td>
+            </tr>
+            <tr>
+              <th scope="row">Bảo Châu<span class="pr">180.000₫ mỗi buổi</span></th>
+              <td class="mark"><svg class="tick" viewBox="0 0 28 28" aria-hidden="true" style="--d:730ms;transform:rotate(3deg)"><path d="M4 15 L10 22 C14 14 19 8 25 4" pathLength="1"/></svg><span class="sr">có mặt</span></td>
+              <td class="mark"><svg class="tick" viewBox="0 0 28 28" aria-hidden="true" style="--d:840ms;transform:rotate(-3deg)"><path d="M4 15 L10 22 C14 14 19 8 25 4" pathLength="1"/></svg><span class="sr">có mặt</span></td>
+              <td class="mark"><span class="sr">vắng</span></td>
+              <td class="fee fx" style="--d:1090ms">360.000₫</td>
+            </tr>
+            <tr>
+              <th scope="row">Gia Huy<span class="pr">150.000₫ mỗi buổi</span></th>
+              <td class="mark"><svg class="tick" viewBox="0 0 28 28" aria-hidden="true" style="--d:950ms;transform:rotate(5deg)"><path d="M4 15 L10 22 C14 14 19 8 25 4" pathLength="1"/></svg><span class="sr">có mặt</span></td>
+              <td class="mark"><span class="sr">vắng</span></td>
+              <td class="mark"><svg class="tick" viewBox="0 0 28 28" aria-hidden="true" style="--d:1060ms;transform:rotate(-4deg)"><path d="M4 15 L10 22 C14 14 19 8 25 4" pathLength="1"/></svg><span class="sr">có mặt</span></td>
+              <td class="fee fx" style="--d:1310ms">300.000₫</td>
+            </tr>
+            <tr>
+              <th scope="row">Thu Hà<span class="pr">150.000₫ mỗi buổi</span></th>
+              <td class="mark"><svg class="tick" viewBox="0 0 28 28" aria-hidden="true" style="--d:1170ms;transform:rotate(-2deg)"><path d="M4 15 L10 22 C14 14 19 8 25 4" pathLength="1"/></svg><span class="sr">có mặt</span></td>
+              <td class="mark"><svg class="tick" viewBox="0 0 28 28" aria-hidden="true" style="--d:1280ms;transform:rotate(4deg)"><path d="M4 15 L10 22 C14 14 19 8 25 4" pathLength="1"/></svg><span class="sr">có mặt</span></td>
+              <td class="mark"><svg class="tick" viewBox="0 0 28 28" aria-hidden="true" style="--d:1390ms;transform:rotate(-5deg)"><path d="M4 15 L10 22 C14 14 19 8 25 4" pathLength="1"/></svg><span class="sr">có mặt</span></td>
+              <td class="fee fx" style="--d:1640ms">450.000₫</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <th scope="row" colspan="4">Cộng cả lớp</th>
+              <td class="sum fx" style="--d:1900ms"><span>1.560.000₫<svg class="loop" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true" style="--d:2100ms"><path d="M6 24 C4 8 92 2 96 18 C99 34 22 40 8 28" pathLength="1" vector-effect="non-scaling-stroke"/></svg></span></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      <p class="note fx" style="--d:2500ms">
+        <svg viewBox="0 0 44 40" aria-hidden="true"><path d="M40 36 C22 38 8 28 6 6 M6 6 L2 14 M6 6 L14 10"/></svg>
+        <span>Tự cộng, không cần bấm máy tính</span>
+      </p>
+    </div>
+  </div>
+
+  <section id="viec-app-lam" aria-labelledby="h-viec">
+    <div class="wrap">
+      <h2 id="h-viec">Những việc app làm thay bạn</h2>
+      <div class="items">
+        <div class="item"><h3>Điểm danh</h3><p>Chạm vào học sinh có mặt. Mỗi lớp có danh sách riêng, kèm lớp, trường và số điện thoại phụ huynh.</p></div>
+        <div class="item"><h3>Tính học phí</h3><p>Mỗi học sinh một mức học phí, app cộng theo số buổi có mặt. Đổi học phí về sau, các buổi đã học vẫn giữ mức cũ.</p></div>
+        <div class="item"><h3>Chốt sổ theo kỳ</h3><p>Cuối tháng, chốt kỳ để lưu doanh thu và số buổi. Từ mùng 2, app nhắc bạn nếu còn buổi chưa chốt. Chốt nhầm thì mở lại kỳ để sửa.</p></div>
+        <div class="item"><h3>Báo cáo</h3><p>Xuất báo cáo PDF cho cả lớp hoặc riêng từng học sinh để gửi phụ huynh, và bảng Excel để lưu trữ.</p></div>
+        <div class="item"><h3>Học phí còn nợ</h3><p>Góc Tài Chính cho biết học sinh nào đã đóng, học sinh nào còn nợ học phí theo từng tháng.</p></div>
+        <div class="item"><h3>Ghi chú</h3><p>Ghi chú riêng cho từng buổi học và ghi chú chung cho từng học sinh, để không quên những lưu ý quan trọng.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-buoc">
+    <div class="wrap">
+      <h2 id="h-buoc">Bắt đầu trong ba bước</h2>
+      <ol class="steps">
+        <li><span class="num" aria-hidden="true">1</span><h3>Tạo lớp</h3><p>Đặt tên lớp, thêm học sinh và học phí mỗi buổi.</p></li>
+        <li><span class="num" aria-hidden="true">2</span><h3>Điểm danh</h3><p>Chọn ngày, chạm vào học sinh có mặt. Tổng học phí của buổi hiện ngay.</p></li>
+        <li><span class="num" aria-hidden="true">3</span><h3>Chốt sổ</h3><p>Xem doanh thu kỳ này, xuất báo cáo rồi chốt kỳ. Kỳ mới bắt đầu từ 0₫.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="hoi-dap" class="faq" aria-labelledby="h-faq">
+    <div class="wrap">
+      <h2 id="h-faq">Câu hỏi thường gặp</h2>
+      <details><summary>Dùng Rocket Learners có mất phí không?</summary><p>Hiện tại thì không, bạn đăng ký và dùng miễn phí.</p></details>
+      <details><summary>Người khác có xem được dữ liệu lớp của tôi không?</summary><p>Không. Mỗi tài khoản chỉ xem được các lớp do chính mình tạo, và phải đăng nhập mới thấy dữ liệu. Mật khẩu được mã hóa.</p></details>
+      <details><summary>Xóa một học sinh thì lịch sử có mất không?</summary><p>Không. Các buổi đã học vẫn giữ tên và học phí của em tại thời điểm điểm danh, nên doanh thu các kỳ trước không bị lệch.</p></details>
+      <details><summary>Lỡ chốt kỳ nhầm thì sao?</summary><p>Bạn mở lại kỳ đã chốt. Các buổi học trở về kỳ hiện tại để chỉnh sửa, rồi chốt lại.</p></details>
+      <details><summary>Có sửa được điểm danh của ngày đã học không?</summary><p>Có. Lưu lại điểm danh của cùng một ngày sẽ thay thế buổi đó. Nếu buổi đó đã nằm trong kỳ chốt, bạn mở lại kỳ trước để số liệu chốt sổ không bị sai.</p></details>
+      <details><summary>Tôi có cần cài phần mềm không?</summary><p>Không. Rocket Learners chạy ngay trên trình duyệt của máy tính hoặc điện thoại. Bạn chỉ cần đăng nhập.</p></details>
+    </div>
+  </section>
+</main>
+
+<div class="band">
+  <div class="wrap">
+    <h2>Buổi học tiếp theo, điểm danh bằng Rocket Learners.</h2>
+    <p>Đăng nhập hoặc tạo tài khoản để bắt đầu.</p>
+    <a class="btn" href="/front-end/diem-danh-lop-hoc.html">Đăng nhập hoặc tạo tài khoản</a>
+    <p class="contact">Cần hỗ trợ hoặc muốn góp ý? Nhắn Zalo <a href="https://zalo.me/0868133083" rel="noopener">0868 133 083</a> hoặc gửi email tới <a href="mailto:nguyenkhanhson03@gmail.com">nguyenkhanhson03@gmail.com</a>.</p>
+    <footer class="foot">
+      <span>© <span id="year">2026</span> Rocket Learners</span>
+      <span>English for a Brighter Future</span>
+    </footer>
+  </div>
+</div>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  requestAnimationFrame(function () {
+    requestAnimationFrame(function () { document.documentElement.classList.add('go'); });
+  });
+
+  // Đánh thức máy chủ ngay khi khách mở trang giới thiệu (máy chủ miễn phí ngủ sau một lúc không dùng
+  // và mất ~30 giây để dậy). Khi khách bấm "Đăng nhập", máy chủ đã sẵn sàng.
+  // Chỉ gọi /api/health: không gửi dữ liệu gì của khách. Thử lại tối đa 8 lần, cách nhau 4 giây.
+  (function warmUpServer() {
+    var KEY = 'rl_warm_at';
+    try {
+      var last = Number(sessionStorage.getItem(KEY) || 0);
+      if (Date.now() - last < 4 * 60 * 1000) return;   // vừa đánh thức xong, khỏi gọi lại
+    } catch (e) {}
+    var tries = 0;
+    function ping() {
+      tries++;
+      var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 25000) : null;
+      fetch('/api/health', { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined })
+        .then(function (r) {
+          if (r.ok) { try { sessionStorage.setItem(KEY, String(Date.now())); } catch (e) {} }
+          else if (tries < 8) setTimeout(ping, 4000);
+        })
+        .catch(function () { if (tries < 8) setTimeout(ping, 4000); })
+        .then(function () { if (timer) clearTimeout(timer); });
+    }
+    ping();
+  })();
+</script>
+</body>
+</html>
