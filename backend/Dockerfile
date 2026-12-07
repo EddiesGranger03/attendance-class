@@ -23,5 +23,7 @@ COPY . .
 # Expose port
 EXPOSE 8000
 
-# Run FastAPI with Uvicorn
+# Run FastAPI with Uvicorn (1 worker by default).
+# Scale with env WEB_CONCURRENCY=N (uvicorn reads it). Each worker has its own DB pool
+# (DB_POOL_SIZE + DB_MAX_OVERFLOW, default 5+10): keep N * 15 below the DB connection limit.
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]

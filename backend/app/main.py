@@ -1,3 +1,4 @@
+import asyncio
 import logging
 import os
 from contextlib import asynccontextmanager
@@ -50,15 +51,70 @@ def auto_migrate():
             logger.exception("Migration FAILED: could not add column %s.%s", table, col)
 
 
+def ensure_unique_session_per_day():
+    """Thêm UNIQUE (classroom_id, session_date) cho DB đã có sẵn, chỉ khi dữ liệu hiện tại không trùng.
+
+    Nếu có bản trùng thì KHÔNG đụng vào dữ liệu: chỉ ghi cảnh báo để xử lý thủ công.
+    """
+    try:
+        with engine.begin() as conn:
+            dup = conn.execute(text(
+                "SELECT COUNT(*) FROM (SELECT 1 FROM attendance_sessions "
+                "GROUP BY classroom_id, session_date HAVING COUNT(*) > 1) d"
+            )).scalar()
+            if dup:
+                logger.warning("Skip unique index uq_session_class_date: %s duplicated (classroom, date) groups", dup)
+                return
+            conn.execute(text(
+                "CREATE UNIQUE INDEX IF NOT EXISTS uq_session_class_date "
+                "ON attendance_sessions (classroom_id, session_date)"
+            ))
+    except Exception:
+        logger.exception("Could not ensure unique index uq_session_class_date")
+
+
 def run_startup_tasks():
     Base.metadata.create_all(bind=engine)  # only creates missing tables, never drops
     auto_migrate()
+    ensure_unique_session_per_day()
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     run_startup_tasks()
     yield
+
+
+class ConcurrencyLimitMiddleware:
+    """Giới hạn số request xử lý đồng thời mỗi worker; request thừa xếp hàng (rẻ) thay vì tranh luồng/kết nối.
+
+    Vì sao cần: route sync chạy trong threadpool (40 luồng) còn pool DB chỉ ~15 kết nối. Một request giữ
+    kết nối DB giữa các bước (xác thực -> route -> đóng session), mỗi bước cần 1 luồng. Khi >40 request
+    cùng lúc, mọi luồng đều chờ kết nối còn các request đang giữ kết nối lại chờ luồng -> deadlock
+    (đã đo: sập hoàn toàn ở >=60 kết nối đồng thời). Giới hạn dưới kích thước pool loại bỏ vòng chờ này.
+    """
+
+    def __init__(self, app, limit: int, wait_seconds: float = 25.0):
+        self.app = app
+        self.sem = asyncio.Semaphore(limit)
+        self.wait_seconds = wait_seconds
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http":
+            return await self.app(scope, receive, send)
+        try:
+            await asyncio.wait_for(self.sem.acquire(), timeout=self.wait_seconds)
+        except asyncio.TimeoutError:
+            resp = JSONResponse(
+                status_code=503,
+                content={"detail": "Hệ thống đang quá tải, vui lòng thử lại sau giây lát."},
+                headers={"Retry-After": "5"},
+            )
+            return await resp(scope, receive, send)
+        try:
+            await self.app(scope, receive, send)
+        finally:
+            self.sem.release()
 
 
 app = FastAPI(
@@ -88,6 +144,9 @@ async def maintenance_guard(request: Request, call_next):
         )
     return await call_next(request)
 
+
+# Chừa 3 kết nối cho /health và tác vụ nền; tối thiểu 1.
+app.add_middleware(ConcurrencyLimitMiddleware, limit=max(1, settings.DB_POOL_SIZE + settings.DB_MAX_OVERFLOW - 3))
 
 # Set all CORS enabled origins
 app.add_middleware(

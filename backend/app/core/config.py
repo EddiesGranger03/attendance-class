@@ -15,6 +15,10 @@ class Settings(BaseSettings):
     # Enable explicitly (USE_SQLITE_FALLBACK=true) only for local development.
     USE_SQLITE_FALLBACK: bool = False
 
+    # Connection pool (mỗi worker). Số request xử lý đồng thời được giới hạn theo pool để không bị deadlock.
+    DB_POOL_SIZE: int = 5
+    DB_MAX_OVERFLOW: int = 10
+
     # When true, every /api/* request returns 503 (health endpoints stay up).
     MAINTENANCE_MODE: bool = False
 

@@ -1,6 +1,6 @@
 import uuid
 from datetime import datetime, date, timezone
-from sqlalchemy import Column, String, Float, Date, DateTime, Boolean, ForeignKey, Integer
+from sqlalchemy import Column, String, Float, Date, DateTime, Boolean, ForeignKey, Integer, Index
 from sqlalchemy.orm import relationship
 from app.core.database import Base
 
@@ -26,6 +26,10 @@ class RevenuePeriod(Base):
 
 class AttendanceSession(Base):
     __tablename__ = "attendance_sessions"
+    # Mỗi lớp chỉ có tối đa 1 buổi cho mỗi ngày (code đã thay thế buổi cũ khi lưu lại cùng ngày;
+    # ràng buộc này chặn bản trùng do 2 yêu cầu chạy song song). DB đang chạy được thêm index này
+    # có điều kiện trong app.main.auto_migrate (chỉ khi dữ liệu hiện có không trùng).
+    __table_args__ = (Index("uq_session_class_date", "classroom_id", "session_date", unique=True),)
 
     id = Column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
     classroom_id = Column(String(36), ForeignKey("classrooms.id", ondelete="CASCADE"), nullable=False, index=True)

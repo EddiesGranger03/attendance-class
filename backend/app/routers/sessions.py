@@ -1,7 +1,8 @@
 from datetime import date, datetime, timezone
 from typing import List, Any, Optional
-from fastapi import APIRouter, Depends, HTTPException, status
-from sqlalchemy.orm import Session
+from fastapi import APIRouter, Depends, HTTPException, Query, status
+from sqlalchemy.orm import Session, selectinload
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy import func
 
 from app.core.database import get_db
@@ -42,19 +43,27 @@ def get_sessions(
     class_id: str,
     period_id: Optional[str] = None,
     unsettled_only: bool = False,
+    limit: Optional[int] = Query(None, ge=1, le=1000),
+    offset: int = Query(0, ge=0),
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user)
 ) -> Any:
     """Lấy danh sách lịch sử các buổi điểm danh của lớp (hỗ trợ lọc theo kỳ hoặc chỉ các buổi chưa chốt)."""
     verify_classroom_ownership(class_id, current_user.id, db)
     
-    query = db.query(AttendanceSession).filter(AttendanceSession.classroom_id == class_id)
+    # selectinload: nạp toàn bộ records của các buổi bằng 1 truy vấn IN (tránh 1 truy vấn / buổi)
+    query = db.query(AttendanceSession).options(selectinload(AttendanceSession.records)).filter(
+        AttendanceSession.classroom_id == class_id
+    )
     if period_id:
         query = query.filter(AttendanceSession.period_id == period_id)
     elif unsettled_only:
         query = query.filter(AttendanceSession.is_settled == False)
 
-    sessions = query.order_by(AttendanceSession.session_date.desc(), AttendanceSession.created_at.desc()).all()
+    query = query.order_by(AttendanceSession.session_date.desc(), AttendanceSession.created_at.desc())
+    if limit is not None:  # không truyền limit -> giữ hành vi cũ (trả toàn bộ) để frontend hiện tại không đổi
+        query = query.offset(offset).limit(limit)
+    sessions = query.all()
     
     response = []
     for s in sessions:
@@ -220,7 +229,15 @@ def record_attendance_session(
         records.append(rec)
         
     new_session.total_amount = total_amount
-    db.commit()
+    try:
+        db.commit()
+    except IntegrityError:
+        # Hai yêu cầu lưu cùng một ngày chạy song song: ràng buộc UNIQUE (classroom_id, session_date) chặn bản thứ hai
+        db.rollback()
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Buổi học ngày này vừa được lưu bởi một thao tác khác. Vui lòng tải lại rồi thử lại."
+        )
     db.refresh(new_session)
 
     records_resp = [
@@ -345,7 +362,7 @@ def close_revenue_period(
     """Thực hiện xuất báo cáo & Chốt kỳ doanh thu hiện tại (đóng kỳ, lưu vào lịch sử, reset doanh thu kỳ mới về 0₫)."""
     verify_classroom_ownership(class_id, current_user.id, db)
     
-    unsettled_sessions = db.query(AttendanceSession).filter(
+    unsettled_sessions = db.query(AttendanceSession).options(selectinload(AttendanceSession.records)).filter(
         AttendanceSession.classroom_id == class_id,
         AttendanceSession.is_settled == False
     ).order_by(AttendanceSession.session_date.asc()).all()
@@ -413,7 +430,7 @@ def get_revenue_period_detail(
             detail="Không tìm thấy kỳ doanh thu này."
         )
         
-    sessions = db.query(AttendanceSession).filter(
+    sessions = db.query(AttendanceSession).options(selectinload(AttendanceSession.records)).filter(
         AttendanceSession.period_id == period.id
     ).order_by(AttendanceSession.session_date.asc()).all()
     
