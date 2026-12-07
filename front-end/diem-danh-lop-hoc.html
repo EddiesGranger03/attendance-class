@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="../image/logo.png">
 <link rel="apple-touch-icon" href="/image/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&family=Patrick+Hand&display=swap" rel="stylesheet">
 <style>
   :root {
     /* Dark Theme (Mặc định) */
@@ -2780,69 +2780,501 @@
   }
 
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* =====================================================================
+     GIAO DIỆN "SỔ ĐIỂM DANH" — vở kẻ ô, mực xanh navy từ logo, dấu đỏ.
+     Khối này đặt CUỐI <style> để ghi đè phần cũ; không đổi bố cục hay JS.
+     ===================================================================== */
+  :root, [data-theme="dark"] {
+    --paper: #0E1636; --rule: rgba(150,175,235,0.10); --ink: #EEF2FF;
+    --bg-deep: #0E1636; --bg-surface: #141E47; --bg-card: #152050; --bg-card-hover: #1A2759;
+    --bg-input: rgba(255,255,255,0.06); --bg-input-focus: rgba(255,255,255,0.10);
+    --text-primary: #EEF2FF; --text-secondary: #B7C2E6; --text-muted: #8D9AC6;
+    --accent: #FF6E6C; --accent-dark: #E0483F; --accent-glow: rgba(255,110,108,0.22);
+    --border: rgba(160,185,240,0.16); --border-accent: rgba(255,110,108,0.45);
+    --glass: rgba(255,255,255,0.04); --topbar-bg: #0E1636;
+    --shadow-sm: none; --shadow-md: 0 6px 18px rgba(0,0,0,0.25); --shadow-lg: 0 14px 34px rgba(0,0,0,0.35);
+    --clock-bg: transparent; --table-head-bg: rgba(255,255,255,0.05);
+    --radius: 8px; --radius-sm: 6px; --radius-xs: 5px;
+  }
+  [data-theme="light"] {
+    --paper: #FBFCFF; --rule: #DCE6F7; --ink: #16295F;
+    --bg-deep: #FBFCFF; --bg-surface: #F1F5FD; --bg-card: #FFFFFF; --bg-card-hover: #F7F9FE;
+    --bg-input: #F1F5FD; --bg-input-focus: #FFFFFF;
+    --text-primary: #16295F; --text-secondary: #44507A; --text-muted: #5F6B96;
+    --accent: #C93A31; --accent-dark: #A82D26; --accent-glow: rgba(201,58,49,0.18);
+    --success: #1F7A4D;
+    --border: #CBD8EF; --border-accent: rgba(201,58,49,0.5);
+    --glass: rgba(22,41,95,0.04); --topbar-bg: #FBFCFF;
+    --shadow-sm: none; --shadow-md: 0 6px 18px rgba(22,41,95,0.08); --shadow-lg: 0 14px 34px rgba(22,41,95,0.12);
+    --clock-bg: transparent; --table-head-bg: #EEF3FC; --table-hover: #F5F8FE;
+    --tag-bg: #E8EEFA; --tag-color: #44507A;
+  }
+  body {
+    font-family: 'Be Vietnam Pro', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--paper);
+    background-image: linear-gradient(to bottom, transparent 27px, var(--rule) 27px);
+    background-size: 100% 28px;
+  }
+  body::before { display: none; }
+  .display { font-family: 'Be Vietnam Pro', sans-serif; font-weight: 800; letter-spacing: -0.01em; }
+  button, input, select, textarea { font-family: inherit; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
+  [data-theme="dark"] :focus-visible, :root:not([data-theme]) :focus-visible { outline-color: #F2B632; }
+
+  /* ---------- ĐĂNG NHẬP ---------- */
+  #authScreen, [data-theme="light"] #authScreen {
+    background-color: var(--paper);
+    background-image: linear-gradient(to bottom, transparent 27px, var(--rule) 27px);
+    background-size: 100% 28px;
+    perspective: none; padding: 20px;
+  }
+  #authScreen > #spaceCanvas { z-index: 1; }
+  #authScreen {
+  }
+  .auth-split-wrapper, [data-theme="light"] .auth-split-wrapper {
+    position: relative; z-index: 5; transform-style: preserve-3d; will-change: transform;
+    width: min(920px, 100%); max-width: 920px; min-height: 0;
+    display: grid; grid-template-columns: 5fr 6fr; gap: 0;
+    background: var(--bg-card); backdrop-filter: none;
+    border: 1px solid var(--ink); border-radius: 8px;
+    box-shadow: 0 18px 40px rgba(22,41,95,0.16);
+    overflow: hidden; padding: 0;
+  }
+  .auth-showcase-panel, [data-theme="light"] .auth-showcase-panel {
+    background: #16295F; color: #fff; border: 0; border-radius: 0;
+    padding: 40px 36px; display: flex; flex-direction: column; justify-content: center; gap: 28px;
+    position: relative;
+  }
+  .auth-showcase-panel::before, [data-theme="light"] .auth-showcase-panel::before { display: none; }
+  .cover-label {
+    align-self: flex-start; background: #FBFCFF; padding: 16px 24px; border-radius: 30px;
+    transform: rotate(-2deg); box-shadow: 0 10px 24px rgba(0,0,0,0.25), inset 0 1px 0 #fff;
+  }
+  .cover-label img { height: 92px; width: auto; display: block; }
+  .cover-title {
+    font-family: 'Be Vietnam Pro', sans-serif; font-weight: 800; font-size: clamp(26px, 3.2vw, 34px);
+    line-height: 1.2; letter-spacing: -0.015em; color: #fff;
+  }
+  .auth-showcase-panel .cover-title, [data-theme="light"] .auth-showcase-panel .cover-title { color: #fff !important; text-shadow: none; margin: 0; }
+  .cover-points { list-style: none; display: grid; gap: 14px; }
+  .cover-points li {
+    position: relative; padding-left: 30px; font-size: 14.5px; line-height: 1.55; color: #D5DDF5;
+  }
+  .cover-points li::before {
+    content: ""; position: absolute; left: 2px; top: 0.35em; width: 16px; height: 9px;
+    border-left: 3px solid #F2B632; border-bottom: 3px solid #F2B632; transform: rotate(-48deg);
+  }
+  .auth-form-panel {
+    position: relative; padding: 36px 40px 40px 52px; background: transparent;
+    background-image: linear-gradient(to bottom, transparent 31px, var(--rule) 31px); background-size: 100% 32px;
+    border: 0;
+  }
+  .auth-form-panel::before {
+    content: ""; position: absolute; top: 0; bottom: 0; left: 30px; width: 5px;
+    border-left: 1px solid #E0483F; border-right: 1px solid #E0483F; opacity: 0.55;
+  }
+  .auth-brand-badge span { color: var(--text-primary) !important; font-weight: 800 !important; }
+  .auth-header-row { margin-bottom: 20px; }
+  .modern-auth-tabs, [data-theme="light"] .modern-auth-tabs {
+    background: none; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; padding: 0; gap: 22px; margin-bottom: 22px;
+  }
+  .modern-auth-tab, [data-theme="light"] .modern-auth-tab {
+    background: none; box-shadow: none; border-radius: 0; padding: 8px 2px 10px; flex: 0 0 auto;
+    color: var(--text-muted); font-weight: 600; font-size: 15px; border-bottom: 3px solid transparent; margin-bottom: -1px;
+  }
+  .modern-auth-tab.active, [data-theme="light"] .modern-auth-tab.active {
+    background: none; color: var(--text-primary); border-bottom-color: #E0483F; box-shadow: none;
+  }
+  .cyber-input-icon { display: none !important; }
+  .cyber-input-wrap { margin-bottom: 16px; }
+  .cyber-input-wrap label, [data-theme="light"] .cyber-input-wrap label {
+    font-family: 'Patrick Hand', 'Be Vietnam Pro', sans-serif; font-size: 18px; font-weight: 400; color: var(--text-secondary);
+    text-transform: none; letter-spacing: 0; margin-bottom: 2px;
+  }
+  .cyber-input-wrap input, [data-theme="light"] .cyber-input-wrap input {
+    padding: 10px 2px !important; background: transparent !important; border: 0 !important;
+    border-bottom: 2px solid var(--border) !important; border-radius: 0 !important; box-shadow: none !important;
+    color: var(--text-primary); font-size: 16px;
+  }
+  .cyber-input-wrap input:focus, [data-theme="light"] .cyber-input-wrap input:focus {
+    border-bottom-color: var(--ink) !important; background: transparent !important; box-shadow: none !important;
+  }
+  [data-theme="dark"] .cyber-input-wrap input:focus { border-bottom-color: #F2B632 !important; }
+  .btn-cosmic-submit, [data-theme="light"] .btn-cosmic-submit {
+    width: 100%; height: 52px; margin-top: 8px; border: 0; border-radius: 6px; cursor: pointer;
+    background: #16295F; color: #fff; font-size: 16px; font-weight: 700; letter-spacing: 0; text-shadow: none; box-shadow: none;
+    transition: background-color .15s;
+  }
+  .btn-cosmic-submit:hover, [data-theme="light"] .btn-cosmic-submit:hover { background: #1F3A82; transform: none; box-shadow: none; }
+  [data-theme="dark"] .btn-cosmic-submit { background: #F2B632; color: #16295F; }
+  [data-theme="dark"] .btn-cosmic-submit:hover { background: #FFC94D; }
+  .btn-cosmic-submit:disabled { opacity: .6; cursor: wait; }
+  @media (max-width: 760px) {
+    #authScreen { align-items: flex-start; overflow-y: auto; }
+    #authScreen .auth-split-wrapper { grid-template-columns: 1fr; width: 100%; }
+    #authScreen .auth-showcase-panel { padding: 22px 22px 24px; gap: 14px; }
+    .cover-title { font-size: 24px; }
+    .cover-label { padding: 12px 18px; border-radius: 24px; }
+    .cover-label img { height: 64px; }
+    .cover-points { display: none; }
+    .auth-form-panel { padding: 24px 20px 28px 40px; }
+    .auth-form-panel::before { left: 20px; }
+  }
+
+  /* ---------- TRANG CHỦ (thanh trên, danh sách lớp, thống kê) ---------- */
+  header.topbar {
+    backdrop-filter: none; background: var(--topbar-bg); border-bottom: 2px solid var(--ink);
+  }
+  [data-theme="dark"] header.topbar { border-bottom-color: rgba(160,185,240,0.35); }
+  .brand h1 { font-size: 17px; font-weight: 800; color: var(--text-primary); }
+  .brand .sub { font-family: 'Patrick Hand', 'Be Vietnam Pro', sans-serif; font-size: 14px; font-weight: 400; color: var(--text-muted); }
+  .brand-logo-img { border-radius: 6px; box-shadow: none; }
+  .mode-icon { display: none; }
+  .app-mode-switcher, [data-theme="light"] .app-mode-switcher {
+    background: transparent; border: 1px solid var(--border); border-radius: 8px; padding: 3px; box-shadow: none; gap: 3px;
+  }
+  .app-mode-btn, [data-theme="light"] .app-mode-btn {
+    border-radius: 5px; font-size: 14px; font-weight: 600; padding: 8px 16px; color: var(--text-secondary);
+  }
+  .app-mode-btn:hover { color: var(--text-primary); background: var(--glass); }
+  .app-mode-btn.active, [data-theme="light"] .app-mode-btn.active {
+    background: #16295F; color: #fff; box-shadow: none;
+  }
+  [data-theme="dark"] .app-mode-btn.active { background: #F2B632; color: #16295F; }
+  .app-mode-btn.active .mode-badge { background: #F2B632; color: #16295F; }
+  [data-theme="dark"] .app-mode-btn.active .mode-badge { background: #16295F; color: #F2B632; }
+  .mode-badge { text-transform: none; letter-spacing: 0; font-size: 12px; }
+  .theme-toggle-btn { border-radius: 6px; font-size: 13px; background: transparent; }
+  .theme-toggle-btn:hover { transform: none; box-shadow: none; }
+
+  aside.sidebar { border-right: 1px solid var(--border); background: transparent; }
+  .sidebar-section-title {
+    font-family: 'Patrick Hand', 'Be Vietnam Pro', sans-serif; font-size: 20px; font-weight: 400;
+    text-transform: none; letter-spacing: 0; color: var(--text-secondary); margin-bottom: 10px;
+  }
+  .class-item { border-radius: 0 6px 6px 0; border: 0; border-left: 4px solid transparent; padding: 10px 12px; }
+  .class-item:hover { background: var(--glass); }
+  .class-item.active {
+    background: var(--bg-card); border-left-color: #E0483F; box-shadow: inset 0 0 0 1px var(--border);
+  }
+  .class-item .name { font-weight: 700; }
+  .add-class-form input { border-radius: 6px; }
+  .add-class-btn { border-radius: 6px; font-weight: 700; }
+
+  main { padding-top: 24px; }
+  .class-header { margin-bottom: 16px; }
+  .class-header h2 {
+    font-size: 30px; background: none; -webkit-text-fill-color: currentColor; color: var(--text-primary);
+    background-clip: border-box; line-height: 1.2;
+  }
+  .class-header .meta { font-family: 'Patrick Hand', 'Be Vietnam Pro', sans-serif; font-size: 17px; color: var(--text-secondary); }
+
+  .live-clock-strip {
+    background: var(--bg-card); border: 1px solid var(--border); border-left: 4px solid #E0483F;
+    border-radius: 0 8px 8px 0; padding: 14px 22px;
+  }
+  .live-clock-strip .clock-date { font-family: 'Patrick Hand', 'Be Vietnam Pro', sans-serif; font-size: 22px; font-weight: 400; color: var(--text-primary); }
+  .live-clock-strip .clock-time { color: var(--text-primary); text-shadow: none; font-size: 26px; letter-spacing: 1px; }
+
+  .summary-strip { gap: 14px; }
+  .summary-card { backdrop-filter: none; border-radius: 8px; padding: 16px 20px; }
+  .summary-card:hover { transform: none; box-shadow: none; border-color: var(--border); }
+  .summary-card .label {
+    font-family: 'Patrick Hand', 'Be Vietnam Pro', sans-serif; font-size: 17px; text-transform: none; letter-spacing: 0; color: var(--text-secondary);
+  }
+  .summary-card .value { font-family: 'Be Vietnam Pro', sans-serif; font-size: 30px; font-weight: 800; line-height: 1.2; }
+
+  .card { backdrop-filter: none; border-radius: 8px; animation: none; }
+  .card:hover { border-color: var(--border); }
+  .card-title {
+    font-size: 17px; text-transform: none; letter-spacing: 0; color: var(--text-primary); font-weight: 800;
+  }
+  .card-title .badge { border-radius: 6px; font-weight: 600; }
+  .att-table-wrap { border-radius: 6px; }
+  .att-table thead th {
+    background: var(--table-head-bg); text-transform: none; letter-spacing: 0; font-size: 13px; font-weight: 700; color: var(--text-secondary);
+  }
+  .btn-add-student-popup, .btn-primary, .btn-success {
+    background: #16295F; color: #fff; border-radius: 6px; font-weight: 700; box-shadow: none;
+  }
+  .btn-add-student-popup:hover, .btn-primary:hover, .btn-success:hover { background: #1F3A82; transform: none; box-shadow: none; }
+  [data-theme="dark"] .btn-add-student-popup, [data-theme="dark"] .btn-primary, [data-theme="dark"] .btn-success { background: #F2B632; color: #16295F; }
+  [data-theme="dark"] .btn-add-student-popup:hover, [data-theme="dark"] .btn-primary:hover, [data-theme="dark"] .btn-success:hover { background: #FFC94D; }
+  .btn-success:disabled, .btn-primary:disabled { background: var(--text-muted); color: #fff; }
+
+  @media (max-width: 720px) {
+    header.topbar { padding: 10px 12px; gap: 8px; flex-wrap: wrap; }
+    .brand .sub, .teacher-name-txt, .teacher-chevron, .theme-toggle-btn .theme-label { display: none; }
+    .brand h1 { font-size: 15px; }
+    .topbar-center-nav { order: 3; flex: 1 0 100%; }
+    .app-mode-switcher { width: 100%; }
+    .app-mode-btn { flex: 1; justify-content: center; padding: 9px 8px; font-size: 14px; }
+    .class-header h2 { font-size: 24px; }
+    .summary-card .value { font-size: 26px; }
+  }
+
+  /* =====================================================================
+     LIQUID GLASS (kiểu Telegram / iOS): kính mờ + viền sáng + nền màu loang.
+     Đặt SAU khối "vở kẻ ô" để ghi đè bề mặt; giữ nguyên màu chữ & thương hiệu.
+     ===================================================================== */
+  :root {
+    --lg-bg: rgba(30,42,92,0.42);        --lg-bg-strong: rgba(24,34,78,0.78);
+    --lg-rim: rgba(255,255,255,0.16);    --lg-rim-top: rgba(255,255,255,0.34);
+    --lg-shadow: 0 10px 34px rgba(2,6,30,0.38);
+    --lg-blur: blur(24px) saturate(170%);
+    --lg-field: rgba(255,255,255,0.08);
+    --lg-active: rgba(255,255,255,0.16);
+    --radius: 22px; --radius-sm: 16px; --radius-xs: 12px;
+  }
+  [data-theme="light"] {
+    --lg-bg: rgba(255,255,255,0.58);     --lg-bg-strong: rgba(255,255,255,0.86);
+    --lg-rim: rgba(255,255,255,0.85);    --lg-rim-top: rgba(255,255,255,1);
+    --lg-shadow: 0 10px 34px rgba(30,55,120,0.14);
+    --lg-field: rgba(255,255,255,0.7);
+    --lg-active: rgba(22,41,95,0.09);
+  }
+  body {
+    background-color: #0A1030;
+    background-image:
+      radial-gradient(60vmax 60vmax at 6% -5%, rgba(58,98,235,0.50), transparent 62%),
+      radial-gradient(50vmax 50vmax at 100% 8%, rgba(255,110,108,0.22), transparent 60%),
+      radial-gradient(55vmax 55vmax at 90% 105%, rgba(120,80,220,0.36), transparent 60%),
+      radial-gradient(40vmax 40vmax at -5% 100%, rgba(242,182,50,0.16), transparent 60%);
+    background-attachment: fixed; background-size: auto;
+  }
+  [data-theme="light"] body {
+    background-color: #EAF0FF;
+    background-image:
+      radial-gradient(60vmax 60vmax at 6% -5%, rgba(120,160,255,0.55), transparent 62%),
+      radial-gradient(50vmax 50vmax at 100% 8%, rgba(255,196,150,0.55), transparent 60%),
+      radial-gradient(55vmax 55vmax at 90% 105%, rgba(255,150,175,0.42), transparent 60%),
+      radial-gradient(40vmax 40vmax at -5% 100%, rgba(242,182,50,0.30), transparent 60%);
+  }
+
+  /* Bề mặt kính dùng chung */
+  .card, .summary-card, .live-clock-strip, .modal-box, .toast, .settlement-banner {
+    background: var(--lg-bg) !important;
+    -webkit-backdrop-filter: var(--lg-blur); backdrop-filter: var(--lg-blur);
+    border: 1px solid var(--lg-rim) !important;
+    box-shadow: var(--lg-shadow), inset 0 1px 0 var(--lg-rim-top);
+    border-radius: var(--radius);
+  }
+  .modal-box { background: var(--lg-bg-strong) !important; }
+  .live-clock-strip { border-left: 1px solid var(--lg-rim) !important; border-radius: var(--radius); }
+  .modal-overlay { background: rgba(10,16,48,0.38); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+
+  /* Thanh trên: nền kính nằm ở ::before để không phá vị trí "fixed" của thanh tab dưới */
+  header.topbar {
+    background: none !important; -webkit-backdrop-filter: none; backdrop-filter: none;
+    border-bottom: 0 !important; isolation: isolate;
+  }
+  header.topbar::before {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background: var(--lg-bg); -webkit-backdrop-filter: var(--lg-blur); backdrop-filter: var(--lg-blur);
+    border-bottom: 1px solid var(--lg-rim); box-shadow: inset 0 -1px 0 rgba(255,255,255,0.05);
+  }
+  .app-mode-switcher, [data-theme="light"] .app-mode-switcher {
+    background: var(--lg-field); border: 1px solid var(--lg-rim); border-radius: 999px; padding: 4px;
+    -webkit-backdrop-filter: var(--lg-blur); backdrop-filter: var(--lg-blur);
+    box-shadow: inset 0 1px 0 var(--lg-rim-top);
+  }
+  .app-mode-btn, [data-theme="light"] .app-mode-btn { border-radius: 999px; }
+  .app-mode-btn.active, [data-theme="light"] .app-mode-btn.active,
+  [data-theme="dark"] .app-mode-btn.active {
+    background: #16295F; color: #fff; box-shadow: 0 4px 14px rgba(22,41,95,0.35), inset 0 1px 0 rgba(255,255,255,0.25);
+  }
+  [data-theme="dark"] .app-mode-btn.active { background: rgba(255,255,255,0.20); color: #FFD670; box-shadow: inset 0 1px 0 rgba(255,255,255,0.35); }
+  .theme-toggle-btn, .mobile-menu-btn, .teacher-profile-btn {
+    background: var(--lg-field) !important; border: 1px solid var(--lg-rim) !important; border-radius: 999px !important;
+    -webkit-backdrop-filter: var(--lg-blur); backdrop-filter: var(--lg-blur); box-shadow: inset 0 1px 0 var(--lg-rim-top);
+  }
+
+  /* Thanh bên (ngăn kéo "Lớp") */
+  .shell { gap: 22px; }
+  aside.sidebar {
+    background: var(--lg-bg) !important; -webkit-backdrop-filter: var(--lg-blur); backdrop-filter: var(--lg-blur);
+    border: 1px solid var(--lg-rim) !important; border-radius: 26px; box-shadow: var(--lg-shadow), inset 0 1px 0 var(--lg-rim-top);
+    margin: 20px 0; top: 84px; max-height: calc(100vh - 104px);
+  }
+  .class-item { border-radius: 16px; border: 1px solid transparent; padding: 12px 14px; }
+  .class-item.active {
+    background: var(--lg-active); border: 1px solid var(--lg-rim); border-left: 1px solid var(--lg-rim);
+    box-shadow: inset 0 1px 0 var(--lg-rim-top);
+  }
+  .class-item .name { color: var(--text-primary); }
+  .class-item .count { color: var(--text-secondary); }
+  .add-class-form input, .modal-box input, .modal-box select, .modal-box textarea, .session-toolbar input[type="date"], .student-note-input {
+    background: var(--lg-field) !important; border: 1px solid var(--lg-rim) !important; border-radius: 14px !important; color: var(--text-primary);
+  }
+  .add-class-btn { background: var(--lg-field); border: 1px solid var(--lg-rim); border-radius: 14px; color: var(--text-primary); }
+  .add-class-btn:hover { background: var(--lg-active); }
+  .sidebar-overlay { background: rgba(10,16,48,0.35) !important; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+
+  /* Bảng điểm danh trong suốt, nút bấm bo tròn */
+  .att-table-wrap { background: transparent; border: 1px solid var(--lg-rim); border-radius: 18px; }
+  .att-table thead th { background: var(--lg-field); }
+  .att-table tbody tr { border-bottom: 1px solid var(--lg-rim); }
+  .att-table tbody tr.is-present { background: rgba(40,160,100,0.10); }
+  .btn-add-student-popup, .btn-primary, .btn-success, .modal-actions button { border-radius: 14px; }
+  .card-title .badge { border-radius: 999px; background: var(--lg-field); border-color: var(--lg-rim); }
+
+  /* Đăng nhập: kính trên nền loang + mạng nơ-ron */
+  #authScreen, [data-theme="light"] #authScreen {
+    background-color: #0A1030;
+    background-image:
+      radial-gradient(60vmax 60vmax at 6% -5%, rgba(58,98,235,0.50), transparent 62%),
+      radial-gradient(50vmax 50vmax at 100% 8%, rgba(255,110,108,0.24), transparent 60%),
+      radial-gradient(55vmax 55vmax at 90% 105%, rgba(120,80,220,0.36), transparent 60%);
+    background-size: auto;
+  }
+  [data-theme="light"] #authScreen {
+    background-color: #EAF0FF;
+    background-image:
+      radial-gradient(60vmax 60vmax at 6% -5%, rgba(120,160,255,0.60), transparent 62%),
+      radial-gradient(50vmax 50vmax at 100% 8%, rgba(255,196,150,0.60), transparent 60%),
+      radial-gradient(55vmax 55vmax at 90% 105%, rgba(255,150,175,0.45), transparent 60%);
+  }
+  .auth-split-wrapper, [data-theme="light"] .auth-split-wrapper {
+    background: var(--lg-bg); -webkit-backdrop-filter: var(--lg-blur); backdrop-filter: var(--lg-blur);
+    border: 1px solid var(--lg-rim); border-radius: 30px; box-shadow: var(--lg-shadow), inset 0 1px 0 var(--lg-rim-top);
+  }
+  .auth-showcase-panel, [data-theme="light"] .auth-showcase-panel {
+    background: linear-gradient(160deg, rgba(34,58,140,0.92), rgba(22,41,95,0.86));
+    border-radius: 0;
+  }
+  .auth-form-panel { background: transparent; background-image: none; }
+  .auth-form-panel::before { display: none; }
+  .modern-auth-tabs, [data-theme="light"] .modern-auth-tabs {
+    background: var(--lg-field); border: 1px solid var(--lg-rim); border-radius: 999px; padding: 4px; gap: 4px;
+  }
+  .modern-auth-tab, [data-theme="light"] .modern-auth-tab {
+    flex: 1; text-align: center; border-radius: 999px; border-bottom: 0; margin: 0; padding: 10px 12px;
+  }
+  .modern-auth-tab.active, [data-theme="light"] .modern-auth-tab.active {
+    background: #16295F; color: #fff; border-bottom: 0; box-shadow: 0 4px 12px rgba(22,41,95,0.3), inset 0 1px 0 rgba(255,255,255,0.25);
+  }
+  [data-theme="dark"] .modern-auth-tab.active { background: rgba(255,255,255,0.2); color: #FFD670; }
+  .cyber-input-wrap input, [data-theme="light"] .cyber-input-wrap input {
+    padding: 14px 16px !important; background: var(--lg-field) !important; border: 1px solid var(--lg-rim) !important;
+    border-radius: 16px !important; font-size: 16px;
+  }
+  .cyber-input-wrap input:focus, [data-theme="light"] .cyber-input-wrap input:focus {
+    border-color: #16295F !important; box-shadow: 0 0 0 4px rgba(22,41,95,0.14) !important;
+  }
+  [data-theme="dark"] .cyber-input-wrap input:focus { border-color: #F2B632 !important; box-shadow: 0 0 0 4px rgba(242,182,50,0.2) !important; }
+  .cyber-input-wrap label, [data-theme="light"] .cyber-input-wrap label { font-size: 17px; padding-left: 4px; }
+  .btn-cosmic-submit, [data-theme="light"] .btn-cosmic-submit { border-radius: 16px; height: 54px; box-shadow: 0 8px 20px rgba(22,41,95,0.28), inset 0 1px 0 rgba(255,255,255,0.25); }
+
+  /* ================= ĐIỆN THOẠI & MÁY TÍNH BẢNG (<= 868px) ================= */
+  @media (max-width: 868px) {
+    .shell { gap: 0; padding: 0; }
+    header.topbar { padding: 10px 12px; flex-wrap: nowrap; gap: 8px; }
+    .brand .sub { display: none; }
+    .teacher-name-txt, .teacher-chevron, .theme-toggle-btn .theme-label { display: none; }
+    .mobile-menu-btn { display: inline-flex; min-height: 44px; padding: 0 14px; font-size: 14px; }
+    .mobile-menu-txt { display: inline; }
+    .theme-toggle-btn { min-height: 44px; min-width: 44px; justify-content: center; }
+    .teacher-profile-btn { padding: 4px !important; min-height: 44px; }
+
+    /* Ngăn kéo "Lớp": kính đặc, nổi cách mép */
+    aside.sidebar {
+      position: fixed; top: 10px; left: 10px; bottom: 10px; margin: 0; width: min(330px, 86vw); max-width: none;
+      max-height: none; border-radius: 28px; padding: 18px 14px 28px; z-index: 150;
+      background: var(--lg-bg-strong) !important; transform: translateX(-115%);
+    }
+    aside.sidebar.open { transform: translateX(0); }
+    .sidebar-mobile-header { color: var(--text-primary); }
+    .sidebar-mobile-header .sidebar-section-title { color: var(--text-primary); font-size: 22px !important; }
+    .sidebar-close-btn { background: var(--lg-field); border: 1px solid var(--lg-rim); color: var(--text-primary); min-width: 44px; min-height: 44px; border-radius: 999px; }
+    .class-item { min-height: 56px; }
+
+    /* Thanh tab nổi ở đáy, kiểu Telegram */
+    .topbar-center-nav {
+      position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(14px + env(safe-area-inset-bottom));
+      z-index: 130; order: 0; flex: none; width: min(380px, calc(100vw - 28px));
+    }
+    .app-mode-switcher {
+      width: 100%; padding: 6px; gap: 4px; background: var(--lg-bg-strong);
+      box-shadow: var(--lg-shadow), inset 0 1px 0 var(--lg-rim-top);
+    }
+    .app-mode-btn { flex: 1; flex-direction: column; gap: 2px; min-height: 56px; padding: 7px 10px; font-size: 12.5px; justify-content: center; }
+    .mode-icon { display: block; line-height: 0; }
+    .mode-badge { display: none; }
+    main { padding: 16px 12px calc(120px + env(safe-area-inset-bottom)); }
+    .toast { right: 12px; left: 12px; bottom: calc(96px + env(safe-area-inset-bottom)); justify-content: center; }
+    .summary-strip { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .summary-card:nth-child(3) { grid-column: auto; }
+    .summary-card { padding: 12px 10px; }
+    .summary-card .label { font-size: 14px; }
+    .summary-card .value { font-size: 24px; }
+    .live-clock-strip { padding: 12px 16px; }
+    .live-clock-strip .clock-date { font-size: 18px; }
+    .modal-box { width: 100%; max-width: calc(100vw - 24px); max-height: 88vh; overflow-y: auto; border-radius: 26px; }
+    .btn-add-student-popup, .btn-success, .btn-primary { min-height: 50px; font-size: 15px; width: 100%; justify-content: center; }
+    input, select, textarea { font-size: 16px !important; }   /* iOS không tự phóng to khi chạm vào ô nhập */
+  }
+
+  /* ===== Điểm danh dạng thẻ trên điện thoại (<= 640px): 1 học sinh = 1 thẻ, nút Vắng / Có mặt to ===== */
+  @media (max-width: 640px) {
+    .att-table-wrap { border: 0; background: transparent; overflow: visible; }
+    .att-table, .att-table tbody { display: block; }
+    .att-table thead { display: none; }
+    .att-table tbody tr {
+      display: grid; grid-template-columns: 1fr 1fr; grid-template-areas: "name name" "price act" "abs pres" "note note";
+      gap: 10px 10px; padding: 14px; margin-bottom: 10px; border: 1px solid var(--lg-rim) !important; border-radius: 20px;
+      background: var(--lg-bg); -webkit-backdrop-filter: var(--lg-blur); backdrop-filter: var(--lg-blur);
+      box-shadow: inset 0 1px 0 var(--lg-rim-top);
+    }
+    .att-table tbody tr.is-present { background: rgba(40,160,100,0.16); border-color: rgba(40,160,100,0.45) !important; }
+    .att-table td { display: block; padding: 0; width: auto; }
+    .att-table td.stt { display: none; }
+    .att-table td.student-name { grid-area: name; font-size: 17px; font-weight: 700; }
+    .att-table td.student-price { grid-area: price; align-self: center; font-size: 14px; }
+    .att-table td.action-cell { grid-area: act; text-align: right; }
+    .att-table .redit { min-width: 44px; min-height: 44px; font-size: 20px; background: var(--lg-field); border: 1px solid var(--lg-rim); border-radius: 999px; }
+    .att-table td:nth-child(4) { grid-area: abs; }
+    .att-table td:nth-child(5) { grid-area: pres; }
+    .att-table td.note-cell { grid-area: note; }
+    .att-radio { display: flex; width: 100%; min-height: 52px; gap: 10px; border-radius: 16px; border: 1px solid var(--lg-rim); background: var(--lg-field); }
+    .att-radio::after { font-weight: 700; font-size: 15px; color: var(--text-primary); }
+    .att-radio.absent::after { content: "Vắng"; }
+    .att-radio.present::after { content: "Có mặt"; }
+    .att-radio .radio-mark { width: 24px; height: 24px; }
+    .att-radio:has(input:checked).absent { background: rgba(201,58,49,0.14); border-color: rgba(201,58,49,0.55); }
+    .att-radio:has(input:checked).present { background: rgba(31,122,77,0.18); border-color: rgba(31,122,77,0.6); }
+    .student-note-input { width: 100%; min-height: 46px; }
+    .card { padding: 16px 12px; }
+    .card-action-bar { gap: 10px; }
+  }
+  @media (max-width: 400px) { .summary-card .label { font-size: 13px; } .summary-card .value { font-size: 22px; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
 
 <!-- ========== AUTH / LOGIN MODAL SCREEN (Dark Tech / Aurora Mesh + Space Cartoon Mascot) ========== -->
 <div id="authScreen">
-  <!-- Interactive Background Canvas (Stars, Constellations, Space Dust) -->
-  <canvas id="spaceCanvas"></canvas>
+  <!-- Mạng nơ-ron tương tác: các nút nối nhau, chạy theo con trỏ -->
+  <canvas id="spaceCanvas" aria-hidden="true"></canvas>
 
-  <!-- Aurora Mesh Gradient Orbs -->
-  <div class="aurora-bg-mesh">
-    <div class="aurora-orb orb-1"></div>
-    <div class="aurora-orb orb-2"></div>
-    <div class="aurora-orb orb-3"></div>
-    <div class="aurora-orb orb-4"></div>
-  </div>
-
-  <!-- Cyber Tech Grid Floor -->
-  <div class="cyber-grid-floor"></div>
-
-  <!-- Glassmorphism Split Card Container -->
+  <!-- Thẻ đăng nhập (nghiêng 3D nhẹ theo con trỏ) -->
   <div class="auth-split-wrapper" id="authSplitCard">
     
-    <!-- Left Panel: Cartoon Rocket Mascot & Highlights -->
+    <!-- Left Panel: bìa vở -->
     <div class="auth-showcase-panel">
-      <div style="position:relative;z-index:2;">
-        <div class="mascot-tag-badge">
-          <span>✨</span> English for a Brighter Future
-        </div>
-        <h2 class="display" style="font-size:23px;margin:0 0 6px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,0.5);">
-          Rocket Learners
-        </h2>
-        <p style="font-size:12.5px;color:#94a3b8;margin:0;line-height:1.5;">
-          Sổ Điểm Danh & Quản Lý Lớp Học Thông Minh
-        </p>
+      <div class="cover-label">
+        <img src="../image/logo.png" alt="Rocket Learners" onerror="this.onerror=null; this.src='/image/logo.png';">
       </div>
-
-      <div class="auth-mascot-box">
-        <div class="auth-logo-floating-wrap">
-          <img src="../image/logo.png" class="auth-logo-floating-img" alt="Rocket Learners Logo" onerror="this.onerror=null; this.src='/image/logo.png';">
-        </div>
-        <div class="mascot-speech-bubble">
-          Rocket Learners 🚀
-        </div>
-      </div>
-
-      <div class="auth-feature-list">
-        <div class="auth-feature-item">
-          <span>⚡</span>
-          <span>Điểm danh 1-chạm & Tính học phí tự động</span>
-        </div>
-        <div class="auth-feature-item">
-          <span>📊</span>
-          <span>Chốt kỳ doanh thu tháng & Xuất PDF chuẩn</span>
-        </div>
-        <div class="auth-feature-item">
-          <span>🔒</span>
-          <span>Bảo mật đám mây 24/7 an toàn cho giáo viên</span>
-        </div>
-      </div>
+      <h2 class="cover-title">Chạm tên học sinh.<br>Sổ tự cộng học phí.</h2>
+      <ul class="cover-points">
+        <li>Điểm danh từng buổi, học phí tính ngay theo số học sinh có mặt.</li>
+        <li>Cuối tháng chốt sổ và xuất báo cáo PDF cho từng lớp.</li>
+        <li>Mỗi giáo viên chỉ nhìn thấy lớp và học sinh của chính mình.</li>
+      </ul>
     </div>
 
-    <!-- Right Panel: Modern Glass Form -->
+    <!-- Right Panel: trang giấy kẻ ô -->
     <div class="auth-form-panel">
       <div class="auth-header-row">
         <div class="auth-brand-badge">
@@ -2856,10 +3288,10 @@
 
       <div class="modern-auth-tabs">
         <div class="modern-auth-tab active" id="tabLoginBtn" onclick="switchAuthTab('login')">
-          🔐 Đăng Nhập
+          Đăng nhập
         </div>
         <div class="modern-auth-tab" id="tabRegisterBtn" onclick="switchAuthTab('register')">
-          ✨ Đăng Ký
+          Đăng ký
         </div>
       </div>
 
@@ -2882,7 +3314,7 @@
         <div class="auth-error" id="authError"></div>
         <div id="serverWarmupHint" style="display:none;text-align:center;font-size:13px;opacity:.8;margin:4px 0 10px;">⏳ Đang khởi động máy chủ, bạn có thể nhập thông tin trong lúc chờ…</div>
         <button type="submit" class="btn-cosmic-submit" id="loginBtnSubmit">
-          <span>🚀</span> Đăng nhập vào sổ
+          Đăng nhập vào sổ
         </button>
       </form>
 
@@ -2911,7 +3343,7 @@
         </div>
         <div class="auth-error" id="regError"></div>
         <button type="submit" class="btn-cosmic-submit" id="regBtnSubmit">
-          <span>✨</span> Tạo tài khoản giáo viên
+          Tạo tài khoản giáo viên
         </button>
       </form>
     </div>
@@ -2937,11 +3369,11 @@
     <div class="topbar-center-nav">
       <div class="app-mode-switcher">
         <button type="button" class="app-mode-btn active" id="btnModeTeacher" onclick="switchAppView('teacher')" title="Màn hình Sổ Điểm Danh của Giáo Viên">
-          <span class="mode-icon">👨‍🏫</span>
+          <span class="mode-icon"><svg class="mode-svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5v-15Z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/><path d="m9 11 2 2 4-4.5"/></svg></span>
           <span class="mode-txt">Sổ Điểm Danh</span>
         </button>
         <button type="button" class="app-mode-btn" id="btnModeAssistant" onclick="switchAppView('assistant')" title="Màn hình Tài Chính — Theo dõi học phí học sinh">
-          <span class="mode-icon">💰</span>
+          <span class="mode-icon"><svg class="mode-svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H18a1 1 0 0 1 1 1v2"/><path d="M4 7.5V17a2 2 0 0 0 2 2h12a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1H6.5A2.5 2.5 0 0 1 4 7.5Z"/><circle cx="15.5" cy="13.5" r="1.1" fill="currentColor"/></svg></span>
           <span class="mode-txt">Góc Tài Chính</span>
           <span class="mode-badge">₫</span>
         </button>
@@ -2965,7 +3397,7 @@
   <div class="shell">
     <aside class="sidebar" id="appSidebar">
       <div class="sidebar-mobile-header">
-        <div class="sidebar-section-title" style="margin:0;font-size:12px;">📚 Danh sách lớp học</div>
+        <div class="sidebar-section-title" style="margin:0;font-size:12px;">Danh sách lớp học</div>
         <button type="button" class="sidebar-close-btn" onclick="closeMobileSidebar()" title="Đóng">&times;</button>
       </div>
       <div class="sidebar-section-title desktop-only-title">Lớp học</div>
@@ -3829,7 +4261,7 @@ function renderMain() {
     <!-- Class Header -->
     <div class="class-header">
       <div>
-        <h2 class="display">📚 ${escapeHtml(cls.name)}</h2>
+        <h2 class="display">${escapeHtml(cls.name)}</h2>
         <div class="meta">${cls.student_count} học sinh · ${cls.session_count} buổi tổng cộng</div>
       </div>
     </div>
@@ -3859,7 +4291,7 @@ function renderMain() {
     <!-- Attendance Card -->
     <div class="card">
       <div class="card-title">
-        <span>📋 Điểm danh</span>
+        <span>Điểm danh</span>
         <span class="badge">${students.length} học sinh</span>
       </div>
       
@@ -3887,7 +4319,7 @@ function renderMain() {
     <!-- History Card -->
     <div class="card" style="animation-delay:0.1s;">
       <div class="card-title">
-        <span>📅 Lịch sử điểm danh</span>
+        <span>Lịch sử điểm danh</span>
         <span class="badge">${sessions.length} buổi</span>
       </div>
       <div id="historyList"></div>
@@ -6652,168 +7084,136 @@ async function exportClassExcel(targetMonthKey) {
 })();
 
 /* ================================================================
-   SPACE CANVAS, PARTICLE CONSTELLATIONS & MOUSE PARALLAX ENGINE
+   MẠNG NƠ-RON TRANG ĐĂNG NHẬP
+   - Các nút trôi chậm, nối nhau khi ở gần; "xung" vàng chạy dọc dây như tín hiệu thần kinh.
+   - Con trỏ kéo các nút lại gần và thắp sáng dây nối tới nó; nút ở xa lớp hơn (z nhỏ) trôi chậm hơn -> chiều sâu.
+   - Thẻ đăng nhập nghiêng 3D nhẹ theo con trỏ (tắt trên điện thoại).
+   - Tôn trọng prefers-reduced-motion (vẽ 1 khung tĩnh), tạm dừng khi tab ẩn hoặc đã đăng nhập.
    ================================================================ */
-(function initSpaceVisuals() {
+(function initNeuralLogin() {
+  const screen = document.getElementById('authScreen');
   const canvas = document.getElementById('spaceCanvas');
-  if (!canvas) return;
+  const card = document.getElementById('authSplitCard');
+  if (!screen || !canvas) return;
   const ctx = canvas.getContext('2d');
-  let width, height;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const LINK = 150, PULL = 190;
+  let W = 0, H = 0, dpr = 1, nodes = [], pulses = [], raf = 0, running = false;
+  const mouse = { x: -9999, y: -9999, on: false, nx: 0, ny: 0, sx: 0, sy: 0 };
 
-  const stars = [];
-  const starCount = 85;
-  const colors = ['#38BDF8', '#818CF8', '#C084FC', '#F472B6', '#FDE047', '#FFFFFF'];
-  
-  let mouse = { x: 0, y: 0, targetX: 0, targetY: 0 };
-  const shootingStars = [];
+  function palette() {
+    const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    return dark
+      ? { node: '170,195,255', link: '150,175,235', hot: '255,110,108', pulse: '242,182,50', boost: 1.0 }
+      : { node: '22,41,95',    link: '22,41,95',    hot: '201,58,49',  pulse: '214,150,10', boost: 1.0 };
+  }
 
   function resize() {
-    width = canvas.width = window.innerWidth;
-    height = canvas.height = window.innerHeight;
-  }
-  window.addEventListener('resize', resize);
-  resize();
-
-  // Initialize stars
-  for (let i = 0; i < starCount; i++) {
-    stars.push({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      size: Math.random() * 2.2 + 0.6,
-      color: colors[Math.floor(Math.random() * colors.length)],
-      alpha: Math.random() * 0.7 + 0.3,
-      twinkleSpeed: Math.random() * 0.03 + 0.01,
-      vx: (Math.random() - 0.5) * 0.3,
-      vy: (Math.random() - 0.5) * 0.3,
-      depth: Math.random() * 0.8 + 0.2
-    });
-  }
-
-  // Create shooting star periodically
-  function maybeSpawnShootingStar() {
-    if (Math.random() < 0.015 && shootingStars.length < 3) {
-      shootingStars.push({
-        x: Math.random() * width * 0.8,
-        y: Math.random() * height * 0.4,
-        length: Math.random() * 80 + 50,
-        speed: Math.random() * 10 + 12,
-        angle: Math.PI / 4 + (Math.random() - 0.5) * 0.2,
-        opacity: 1,
-        color: Math.random() > 0.5 ? '#38BDF8' : '#F472B6'
-      });
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = screen.clientWidth; H = screen.clientHeight;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const target = Math.max(28, Math.min(W < 760 ? 46 : 105, Math.round(W * H / 15000)));
+    while (nodes.length < target) {
+      const z = 0.35 + Math.random() * 0.65;           // 1 = gần, 0.35 = xa
+      nodes.push({ x: Math.random() * W, y: Math.random() * H, hx: 0, hy: 0, z,
+                   vx: (Math.random() - 0.5) * 0.28 * z, vy: (Math.random() - 0.5) * 0.28 * z, r: 1.3 + z * 1.7 });
     }
+    nodes.length = target;
   }
 
-  // Mouse Parallax listener
-  window.addEventListener('mousemove', (e) => {
-    mouse.targetX = (e.clientX - width / 2) / (width / 2);
-    mouse.targetY = (e.clientY - height / 2) / (height / 2);
+  function spawnPulse() {
+    if (pulses.length > 7 || nodes.length < 2) return;
+    const a = nodes[(Math.random() * nodes.length) | 0];
+    let best = null, bd = LINK;
+    for (const b of nodes) { if (b === a) continue; const d = Math.hypot(a.x - b.x, a.y - b.y); if (d < bd && Math.random() < 0.5) { bd = d; best = b; } }
+    if (best) pulses.push({ a, b: best, t: 0, speed: 0.012 + Math.random() * 0.012 });
+  }
 
-    // 3D Tilt on Auth Glass Card
-    const card = document.getElementById('authSplitCard');
-    if (card) {
-      const tiltX = -mouse.targetY * 6;
-      const tiltY = mouse.targetX * 6;
-      card.style.transform = `rotateX(${tiltX}deg) rotateY(${tiltY}deg)`;
+  function frame() {
+    if (!running) return;
+    if (screen.style.display === 'none' || document.hidden) { running = false; return; }
+    const P = palette();
+    ctx.clearRect(0, 0, W, H);
+    mouse.sx += (mouse.nx - mouse.sx) * 0.06; mouse.sy += (mouse.ny - mouse.sy) * 0.06;
+
+    for (const n of nodes) {
+      n.x += n.vx; n.y += n.vy;
+      if (n.x < -20) n.x = W + 20; else if (n.x > W + 20) n.x = -20;
+      if (n.y < -20) n.y = H + 20; else if (n.y > H + 20) n.y = -20;
+      // vị trí vẽ = vị trí trôi + lệch thị sai theo con trỏ (nút gần lệch nhiều hơn)
+      n.px = n.x - mouse.sx * 26 * n.z; n.py = n.y - mouse.sy * 18 * n.z;
+      if (mouse.on) {
+        const dx = mouse.x - n.px, dy = mouse.y - n.py, d = Math.hypot(dx, dy);
+        if (d < PULL && d > 1) { const f = (1 - d / PULL) * 0.9 * n.z; n.x += dx / d * f; n.y += dy / d * f; n.px += dx / d * f; n.py += dy / d * f; }
+        n.md = d;
+      } else n.md = 9999;
     }
-  });
 
-  // Render loop
-  function draw() {
-    ctx.clearRect(0, 0, width, height);
-
-    // Smooth mouse lerp
-    mouse.x += (mouse.targetX - mouse.x) * 0.05;
-    mouse.y += (mouse.targetY - mouse.y) * 0.05;
-
-    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-
-    // Draw Constellation Lines
-    for (let i = 0; i < stars.length; i++) {
-      for (let j = i + 1; j < stars.length; j++) {
-        const dx = stars[i].x - stars[j].x;
-        const dy = stars[i].y - stars[j].y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-
-        if (dist < 90) {
-          const lineAlpha = (1 - dist / 90) * (isLight ? 0.25 : 0.18) * stars[i].alpha;
-          ctx.strokeStyle = isLight ? `rgba(224, 83, 73, ${lineAlpha})` : `rgba(56, 189, 248, ${lineAlpha})`;
-          ctx.lineWidth = 0.75;
-          ctx.beginPath();
-          ctx.moveTo(stars[i].x + mouse.x * stars[i].depth * 25, stars[i].y + mouse.y * stars[i].depth * 25);
-          ctx.lineTo(stars[j].x + mouse.x * stars[j].depth * 25, stars[j].y + mouse.y * stars[j].depth * 25);
-          ctx.stroke();
+    ctx.lineWidth = 1;
+    for (let i = 0; i < nodes.length; i++) {
+      const a = nodes[i];
+      for (let j = i + 1; j < nodes.length; j++) {
+        const b = nodes[j], d = Math.hypot(a.px - b.px, a.py - b.py);
+        if (d < LINK) {
+          const al = (1 - d / LINK) * 0.55 * P.boost;
+          const near = Math.min(a.md, b.md) < PULL;
+          ctx.strokeStyle = `rgba(${near ? P.hot : P.link},${near ? Math.min(0.75, al * 2.2) : al})`;
+          ctx.beginPath(); ctx.moveTo(a.px, a.py); ctx.lineTo(b.px, b.py); ctx.stroke();
         }
       }
-    }
-
-    // Draw Stars
-    for (let s of stars) {
-      s.x += s.vx;
-      s.y += s.vy;
-      if (s.x < 0) s.x = width;
-      if (s.x > width) s.x = 0;
-      if (s.y < 0) s.y = height;
-      if (s.y > height) s.y = 0;
-
-      s.alpha += Math.sin(Date.now() * s.twinkleSpeed * 0.1) * 0.015;
-      s.alpha = Math.max(0.2, Math.min(0.95, s.alpha));
-
-      const px = s.x + mouse.x * s.depth * 25;
-      const py = s.y + mouse.y * s.depth * 25;
-
-      ctx.save();
-      ctx.globalAlpha = isLight ? Math.min(1, s.alpha * 1.2) : s.alpha;
-      ctx.fillStyle = isLight ? (s.color === '#FFFFFF' ? '#E05349' : s.color) : s.color;
-      ctx.shadowBlur = s.size > 1.8 ? (isLight ? 4 : 8) : 0;
-      ctx.shadowColor = ctx.fillStyle;
-      ctx.beginPath();
-      ctx.arc(px, py, s.size, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-    }
-
-    // Draw Shooting Stars
-    maybeSpawnShootingStar();
-    for (let i = shootingStars.length - 1; i >= 0; i--) {
-      const ss = shootingStars[i];
-      ss.x += Math.cos(ss.angle) * ss.speed;
-      ss.y += Math.sin(ss.angle) * ss.speed;
-      ss.opacity -= 0.02;
-
-      if (ss.opacity <= 0 || ss.x > width || ss.y > height) {
-        shootingStars.splice(i, 1);
-        continue;
+      if (a.md < PULL) {   // dây từ con trỏ tới nút gần
+        ctx.strokeStyle = `rgba(${P.hot},${(1 - a.md / PULL) * 0.55})`;
+        ctx.beginPath(); ctx.moveTo(mouse.x, mouse.y); ctx.lineTo(a.px, a.py); ctx.stroke();
       }
-
-      ctx.save();
-      const grad = ctx.createLinearGradient(
-        ss.x, ss.y,
-        ss.x - Math.cos(ss.angle) * ss.length,
-        ss.y - Math.sin(ss.angle) * ss.length
-      );
-      const trailColor = isLight ? '#E05349' : ss.color;
-      grad.addColorStop(0, trailColor);
-      grad.addColorStop(1, 'transparent');
-      ctx.strokeStyle = grad;
-      ctx.lineWidth = 2;
-      ctx.globalAlpha = ss.opacity;
-      ctx.shadowBlur = 10;
-      ctx.shadowColor = trailColor;
-      ctx.beginPath();
-      ctx.moveTo(ss.x, ss.y);
-      ctx.lineTo(
-        ss.x - Math.cos(ss.angle) * ss.length,
-        ss.y - Math.sin(ss.angle) * ss.length
-      );
-      ctx.stroke();
-      ctx.restore();
+    }
+    for (const n of nodes) {
+      const hot = n.md < PULL;
+      ctx.fillStyle = `rgba(${hot ? P.hot : P.node},${hot ? 0.95 : 0.5 + n.z * 0.4})`;
+      ctx.beginPath(); ctx.arc(n.px, n.py, n.r * (hot ? 1.35 : 1), 0, 6.2832); ctx.fill();
+    }
+    if (Math.random() < 0.05) spawnPulse();
+    for (let i = pulses.length - 1; i >= 0; i--) {
+      const p = pulses[i]; p.t += p.speed;
+      if (p.t >= 1) { pulses.splice(i, 1); continue; }
+      const x = p.a.px + (p.b.px - p.a.px) * p.t, y = p.a.py + (p.b.py - p.a.py) * p.t;
+      const g = ctx.createRadialGradient(x, y, 0, x, y, 9);
+      g.addColorStop(0, `rgba(${P.pulse},0.95)`); g.addColorStop(1, `rgba(${P.pulse},0)`);
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 9, 0, 6.2832); ctx.fill();
     }
 
-    requestAnimationFrame(draw);
+    // Nghiêng 3D của thẻ
+    if (card && W >= 760) {
+      card.style.transform = `perspective(1400px) rotateX(${(-mouse.sy * 4).toFixed(2)}deg) rotateY(${(mouse.sx * 5).toFixed(2)}deg)`;
+    } else if (card) card.style.transform = '';
+    raf = requestAnimationFrame(frame);
   }
 
-  draw();
+  function start() {
+    if (running || reduce) return;
+    running = true; raf = requestAnimationFrame(frame);
+  }
+
+  window.addEventListener('resize', () => { resize(); if (reduce) drawStatic(); });
+  window.addEventListener('pointermove', (e) => {
+    if (screen.style.display === 'none') return;
+    mouse.x = e.clientX; mouse.y = e.clientY; mouse.on = true;
+    mouse.nx = (e.clientX / W - 0.5) * 2; mouse.ny = (e.clientY / H - 0.5) * 2;
+    start();
+  }, { passive: true });
+  document.addEventListener('pointerleave', () => { mouse.on = false; mouse.nx = mouse.ny = 0; });
+  window.addEventListener('blur', () => { mouse.on = false; mouse.nx = mouse.ny = 0; });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) start(); });
+  // Khi đăng xuất, màn đăng nhập hiện lại: kiểm tra định kỳ để chạy lại vòng lặp
+  setInterval(() => { if (!running && screen.style.display !== 'none' && !document.hidden) start(); }, 700);
+
+  function drawStatic() {
+    const P = palette(); ctx.clearRect(0, 0, W, H);
+    for (const n of nodes) { ctx.fillStyle = `rgba(${P.node},0.4)`; ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, 6.2832); ctx.fill(); }
+  }
+
+  resize();
+  if (reduce) drawStatic(); else start();
 })();
 </script>
 </body>
